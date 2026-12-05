@@ -1,0 +1,816 @@
+/* =========================================================================
+   Christening Invitation Stylesheet (Mobile-First)
+   Palette:
+   - Pastel Pink: #F8C8DC
+   - Blush:       #FDE8EF
+   - Dusty Rose:  #D98BA3 (plus #A64D6A for high-contrast text/buttons)
+   - Cream:       #FFF8F5
+   - Gold:        #C9A66B
+   - Dark Text:   #4A3F44
+   ========================================================================= */
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Section 0: Envelope Intro Decorations & Opening Animation
+   ------------------------------------------------------------------------- */
+.sky-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decor-cloud {
+  position: absolute;
+  width: clamp(110px, 28vw, 180px);
+  height: auto;
+  animation: floatCloud 7s ease-in-out infinite;
+}
+
+.decor-cloud--tl {
+  top: 8%;
+  left: -18px;
+}
+
+.decor-cloud--br {
+  bottom: 10%;
+  right: -18px;
+  animation-delay: -3.5s;
+}
+
+.decor-star {
+  position: absolute;
+  opacity: 0.85;
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+.decor-star--1 {
+  top: 18%;
+  right: 14%;
+}
+
+.decor-star--2 {
+  bottom: 22%;
+  left: 14%;
+  animation-delay: -1.6s;
+}
+
+.decor-balloon {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  width: clamp(64px, 16vw, 108px);
+  height: auto;
+  opacity: 0.92;
+  animation: floatCloud 6.5s ease-in-out infinite;
+}
+
+.preview-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.preview-name {
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  color: var(--rose-dark);
+  line-height: 1.2;
+}
+
+.envelope-trigger:hover .envelope-art,
+.envelope-trigger:focus-visible .envelope-art {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.envelope-screen.is-opening .envelope-flap {
+  opacity: 1;
+  transform: rotateX(180deg);
+}
+
+.envelope-screen.is-opening .envelope-card-preview {
+  opacity: 1;
+  transform: translateY(-64%);
+}
+
+.envelope-screen.is-opening .tap-hint {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Floating Music Button */
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: rgba(255, 248, 245, 0.94);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(74, 63, 68, 0.14);
+  transition: transform 0.2s ease, opacity 0.3s ease, background-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--blush);
+}
+
+.music-toggle.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.music-toggle[aria-pressed="true"] .icon-sound-off {
+  display: none;
+}
+
+.music-toggle[aria-pressed="false"] .icon-sound-on {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------
+   Corner Illustrations (Teddy Bear & Pink Ribbons)
+   ------------------------------------------------------------------------- */
+.corner-art {
+  position: absolute;
+  width: clamp(92px, 24vw, 185px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  opacity: 0.94;
+}
+
+.corner-art--tl {
+  top: 0;
+  left: 0;
+}
+
+.corner-art--tr {
+  top: 0;
+  right: 0;
+}
+
+.corner-art--bl {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-art--br {
+  bottom: 0;
+  right: 0;
+}
+
+.hero,
+.section,
+.section-divider {
+  position: relative;
+  z-index: 2;
+}
+
+/* -------------------------------------------------------------------------
+   Section 1: Hero
+   ------------------------------------------------------------------------- */
+.hero-ornament {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.sticker-crown {
+  width: 66px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(201, 166, 107, 0.28));
+}
+
+.hero-lead {
+  max-width: 34ch;
+  margin: 0 auto 6px;
+  font-size: clamp(0.95rem, 2.8vw, 1.08rem);
+  color: var(--text-soft);
+  padding-inline: 28px;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  width: min(260px, 68vw);
+  margin: 8px auto 22px;
+}
+
+.hero-sticker {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(74, 63, 68, 0.14));
+}
+
+.hero-sticker--left {
+  top: -10px;
+  left: -34px;
+  width: clamp(58px, 16vw, 84px);
+}
+
+.hero-sticker--right {
+  bottom: -6px;
+  right: -34px;
+  width: clamp(60px, 16vw, 84px);
+}
+
+.hero-arch-frame {
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--gold) 0%, var(--pink) 50%, var(--gold) 100%);
+  box-shadow: 0 14px 30px rgba(166, 77, 106, 0.18);
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--white) 0%, var(--blush) 100%);
+  border: 3px solid var(--white);
+  padding: 6px;
+}
+
+.hero-location-sub {
+  font-size: 0.9em;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.frame-sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkleStar 3.4s ease-in-out infinite;
+}
+
+.frame-sparkle--left {
+  top: 14%;
+  left: -14px;
+}
+
+.frame-sparkle--right {
+  bottom: 14%;
+  right: -12px;
+  animation-delay: -1.4s;
+}
+
+.hero-meta {
+  margin-bottom: 22px;
+}
+
+.hero-date {
+  margin: 0 0 4px;
+  font-size: clamp(1.05rem, 3.4vw, 1.25rem);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+.hero-church {
+  margin: 0;
+  font-size: clamp(0.95rem, 3vw, 1.05rem);
+  color: var(--rose-dark);
+  font-weight: 500;
+}
+
+/* Countdown */
+.countdown-box {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 18px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+  border: 1px solid rgba(217, 139, 163, 0.45);
+  box-shadow: 0 8px 22px rgba(166, 77, 106, 0.08);
+}
+
+.countdown-caption {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-dark);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-item {
+  background: var(--white);
+  border: 1px solid rgba(201, 166, 107, 0.38);
+  border-radius: 14px;
+  padding: 10px 4px;
+}
+
+.countdown-num {
+  display: block;
+  font-size: clamp(1.35rem, 5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--rose-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+}
+
+.countdown-arrived {
+  margin: 8px 0 0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--rose-dark);
+}
+
+/* -------------------------------------------------------------------------
+   Shared Section Layout & Dividers
+   ------------------------------------------------------------------------- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 34px auto;
+  max-width: 280px;
+}
+
+.section-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 166, 107, 0.7), transparent);
+}
+
+.section {
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.section-title {
+  margin: 0 0 6px;
+  font-family: var(--font-script);
+  font-size: clamp(2.25rem, 8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--rose-dark);
+}
+
+.section-subtitle {
+  margin: 0 auto 24px;
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  max-width: 40ch;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--rose-dark);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(166, 77, 106, 0.24);
+}
+
+.btn-primary:hover {
+  background-color: #933E5A;
+  transform: translateY(-2px);
+}
+
+.btn-rsvp {
+  background: linear-gradient(135deg, var(--rose-dark) 0%, #C66D8A 100%);
+  color: var(--white);
+  padding: 14px 34px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid rgba(255, 248, 245, 0.85);
+  box-shadow: 0 12px 24px rgba(166, 77, 106, 0.28);
+}
+
+.btn-rsvp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(166, 77, 106, 0.34);
+}
+
+/* -------------------------------------------------------------------------
+   Section 2: Location Guide
+   ------------------------------------------------------------------------- */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.info-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--white) 0%, var(--blush) 100%);
+  border: 1.5px solid rgba(248, 200, 220, 0.85);
+  border-radius: var(--radius-md);
+  padding: 24px 18px;
+  box-shadow: 0 10px 24px rgba(166, 77, 106, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-sticker {
+  display: block;
+  width: 82px;
+  height: auto;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 6px 12px rgba(74, 63, 68, 0.1));
+}
+
+.section-sticker--swag {
+  width: min(170px, 48vw);
+  margin-bottom: 4px;
+}
+
+.section-sticker--sm {
+  width: 72px;
+}
+
+.card-corner-sticker {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: auto;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.rsvp-closing-stickers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.sticker-inline {
+  width: 52px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(74, 63, 68, 0.1));
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.location-img {
+  width: min(210px, 64%);
+  height: auto;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 8px 14px rgba(74, 63, 68, 0.08));
+}
+
+.location-time {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--rose-dark);
+}
+
+.location-name {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.location-address {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  max-width: 28ch;
+}
+
+/* -------------------------------------------------------------------------
+   Section 3: Godparents
+   ------------------------------------------------------------------------- */
+.godparents-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.godparent-card {
+  background: var(--cream);
+  border: 1.5px solid rgba(201, 166, 107, 0.45);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  box-shadow: 0 8px 20px rgba(166, 77, 106, 0.06);
+}
+
+.godparent-role {
+  margin: 0 0 12px;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--rose-dark);
+}
+
+.godparent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.godparent-list li {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid rgba(248, 200, 220, 0.7);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------------------
+   Section 4: Dress Code
+   ------------------------------------------------------------------------- */
+.dresscode-theme {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: var(--blush);
+  border: 1px solid var(--rose);
+  color: var(--rose-dark);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.dresscode-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.dresscode-card {
+  background: var(--white);
+  border: 1.5px solid rgba(248, 200, 220, 0.9);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(166, 77, 106, 0.07);
+}
+
+.dresscode-card--godparents {
+  background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+  border-color: rgba(201, 166, 107, 0.55);
+}
+
+.dresscode-img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  object-fit: cover;
+  aspect-ratio: 16 / 10.5;
+}
+
+.dresscode-subheading {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dresscode-note {
+  margin: 0 0 14px;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+.palette-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(74, 63, 68, 0.18);
+  box-shadow: 0 2px 6px rgba(74, 63, 68, 0.1);
+}
+
+.dot--white {
+  background: #FFFFFF;
+  border-color: var(--gold);
+}
+
+/* -------------------------------------------------------------------------
+   Section 4B & 4C: Health Protocol & Gift Guide
+   ------------------------------------------------------------------------- */
+.protocol-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 620px;
+}
+
+.protocol-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1.5px solid rgba(248, 200, 220, 0.9);
+  box-shadow: 0 8px 20px rgba(166, 77, 106, 0.06);
+}
+
+.protocol-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--blush);
+  border: 1px solid rgba(217, 139, 163, 0.45);
+  color: var(--rose-dark);
+}
+
+.protocol-text {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.gift-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 620px;
+}
+
+.gift-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--blush) 100%);
+  border: 1.5px solid rgba(201, 166, 107, 0.55);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(166, 77, 106, 0.06);
+}
+
+/* -------------------------------------------------------------------------
+   Section 5: RSVP
+   ------------------------------------------------------------------------- */
+.rsvp-section {
+  padding-bottom: 24px;
+}
+
+.rsvp-note {
+  margin: 0 auto 22px;
+  max-width: 36ch;
+  font-size: 0.98rem;
+  color: var(--text-soft);
+}
+
+.closing-blessing {
+  margin: 26px auto 0;
+  max-width: 34ch;
+  padding-inline: 24px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gold-dark);
+}
+
+/* -------------------------------------------------------------------------
+   Scroll Reveal Animation
+   ------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------------- */
+@keyframes floatCloud {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* -------------------------------------------------------------------------
+   Responsive Desktop Layout (>= 680px)
+   ------------------------------------------------------------------------- */
+@media (min-width: 680px) {
+  .invitation-page {
+    padding: 36px 24px 64px;
+  }
+
+  .invitation-shell {
+    padding: 88px 48px 110px;
+  }
+
+  .location-grid,
+  .godparents-grid,
+  .dresscode-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .countdown-grid {
+    gap: 12px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Accessibility: Respect Reduced Motion Preference
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
