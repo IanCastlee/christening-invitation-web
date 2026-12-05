@@ -1,657 +1,1135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F8C8DC">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8C8DC" />
 
-  <title>Christening Invitation — Kierra Venice</title>
-  <meta name="description" content="Please join us as we celebrate the christening of our beloved daughter, Kierra Venice, on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon.">
+    <title>Christening Invitation — Kierra Venice</title>
+    <meta
+      name="description"
+      content="Please join us as we celebrate the christening of our beloved daughter, Kierra Venice, on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon."
+    />
 
-  <!-- Open Graph / Facebook / Messenger Preview -->
-  <meta property="og:type" content="website">
-  <!-- PLACEHOLDER: Replace with your live hosted URL (e.g., https://iancastlee.github.io/christening-invitation-web/) -->
-  <meta property="og:url" content="[SITE URL]">
-  <meta property="og:title" content="You Are Invited! Christening of Kierra Venice">
-  <meta property="og:description" content="Join us on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon, followed by reception at Hije’s Residence.">
-  <!-- PLACEHOLDER: Use full absolute URL when hosted -->
-  <meta property="og:image" content="images/og-preview.webp">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+    <!-- Open Graph / Facebook / Messenger Preview -->
+    <meta property="og:type" content="website" />
+    <!-- PLACEHOLDER: Replace with your live hosted URL (e.g., https://iancastlee.github.io/christening-invitation-web/) -->
+    <meta property="og:url" content="[SITE URL]" />
+    <meta
+      property="og:title"
+      content="You Are Invited! Christening of Kierra Venice"
+    />
+    <meta
+      property="og:description"
+      content="Join us on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon, followed by reception at Hije’s Residence."
+    />
+    <!-- PLACEHOLDER: Use full absolute URL when hosted -->
+    <meta property="og:image" content="images/og-preview.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts: max 2 families, limited weights -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: max 2 families, limited weights -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Critical CSS inlined for instant first paint on slow mobile data -->
-  <style>
-    :root {
-      --pink: #F8C8DC;
-      --blush: #FDE8EF;
-      --rose: #D98BA3;
-      --rose-dark: #A64D6A;
-      --cream: #FFF8F5;
-      --gold: #C9A66B;
-      --gold-dark: #8E6D35;
-      --text: #4A3F44;
-      --text-soft: #6E5E65;
-      --white: #FFFFFF;
-      --shadow-soft: 0 14px 36px rgba(166, 77, 106, 0.14);
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --font-script: 'Great Vibes', cursive;
-      --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
-    }
+    <!-- Critical CSS inlined for instant first paint on slow mobile data -->
+    <style>
+      :root {
+        --pink: #f8c8dc;
+        --blush: #fde8ef;
+        --rose: #d98ba3;
+        --rose-dark: #a64d6a;
+        --cream: #fff8f5;
+        --gold: #c9a66b;
+        --gold-dark: #8e6d35;
+        --text: #4a3f44;
+        --text-soft: #6e5e65;
+        --white: #ffffff;
+        --shadow-soft: 0 14px 36px rgba(166, 77, 106, 0.14);
+        --radius-lg: 28px;
+        --radius-md: 20px;
+        --font-script: "Great Vibes", cursive;
+        --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+      }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
 
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      color: var(--text);
-      background-color: var(--cream);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--text);
+        background-color: var(--cream);
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
 
-    body.is-locked {
-      overflow: hidden;
-      height: 100dvh;
-    }
+      body.is-locked {
+        overflow: hidden;
+        height: 100dvh;
+      }
 
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
 
-    /* Section 0 Critical Styles */
-    .envelope-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 248, 245, 0.95) 0%, transparent 48%),
-        radial-gradient(circle at 82% 78%, rgba(248, 200, 220, 0.85) 0%, transparent 52%),
-        linear-gradient(155deg, #FFF8F5 0%, #FDE8EF 48%, #F8C8DC 100%);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
-    }
+      /* Section 0 Critical Styles */
+      .envelope-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 248, 245, 0.95) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 82% 78%,
+            rgba(248, 200, 220, 0.85) 0%,
+            transparent 52%
+          ),
+          linear-gradient(155deg, #fff8f5 0%, #fde8ef 48%, #f8c8dc 100%);
+        transition:
+          opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.8s ease;
+      }
 
-    .envelope-screen.is-hidden {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
-    }
+      .envelope-screen.is-hidden {
+        opacity: 0;
+        transform: scale(1.04);
+        visibility: hidden;
+        pointer-events: none;
+      }
 
-    .envelope-trigger {
-      position: relative;
-      z-index: 2;
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      max-width: 380px;
-      width: 100%;
-      color: inherit;
-      font: inherit;
-    }
+      .envelope-trigger {
+        position: relative;
+        z-index: 2;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        max-width: 380px;
+        width: 100%;
+        color: inherit;
+        font: inherit;
+      }
 
-    .envelope-stage {
-      position: relative;
-      width: min(340px, 86vw);
-      animation: envelopeFloat 4s ease-in-out infinite;
-    }
+      .envelope-stage {
+        position: relative;
+        width: min(340px, 86vw);
+        animation: envelopeFloat 4s ease-in-out infinite;
+      }
 
-    .envelope-art {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      filter: drop-shadow(0 20px 30px rgba(166, 77, 106, 0.24));
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
+      .envelope-art {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        filter: drop-shadow(0 20px 30px rgba(166, 77, 106, 0.24));
+        transition:
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.45s ease;
+      }
 
-    .envelope-label {
-      display: inline-block;
-      margin-top: -10px;
-      padding: 8px 26px;
-      border-radius: 999px;
-      background: rgba(255, 248, 245, 0.96);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 8px 22px rgba(166, 77, 106, 0.16);
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 6.5vw, 2.6rem);
-      line-height: 1.2;
-      color: var(--rose-dark);
-    }
+      .envelope-label {
+        display: inline-block;
+        margin-top: -10px;
+        padding: 8px 26px;
+        border-radius: 999px;
+        background: rgba(255, 248, 245, 0.96);
+        border: 1.5px solid var(--gold);
+        box-shadow: 0 8px 22px rgba(166, 77, 106, 0.16);
+        font-family: var(--font-script);
+        font-size: clamp(2rem, 6.5vw, 2.6rem);
+        line-height: 1.2;
+        color: var(--rose-dark);
+      }
 
-    .tap-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 20px;
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16);
-      animation: pulseHint 2s ease-in-out infinite;
-    }
+      .tap-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 20px;
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16);
+        animation: pulseHint 2s ease-in-out infinite;
+      }
 
-    @keyframes envelopeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
+      @keyframes envelopeFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
 
-    @keyframes pulseHint {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16); }
-      50% { transform: scale(1.06); box-shadow: 0 12px 26px rgba(166, 77, 106, 0.28); }
-    }
+      @keyframes pulseHint {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16);
+        }
+        50% {
+          transform: scale(1.06);
+          box-shadow: 0 12px 26px rgba(166, 77, 106, 0.28);
+        }
+      }
 
-    /* Full-width Edge-to-Edge Mobile Layout (Zero Outer Margins) */
-    .invitation-page {
-      position: relative;
-      min-height: 100dvh;
-      padding: 0;
-      background: var(--cream);
-    }
+      /* Full-width Edge-to-Edge Mobile Layout (Zero Outer Margins) */
+      .invitation-page {
+        position: relative;
+        min-height: 100dvh;
+        padding: 0;
+        background: var(--cream);
+      }
 
-    .invitation-shell {
-      position: relative;
-      width: 100%;
-      margin: 0 auto;
-      background:
-        radial-gradient(circle at 12% 6%, rgba(253, 232, 239, 0.92) 0%, transparent 40%),
-        radial-gradient(circle at 88% 14%, rgba(248, 200, 220, 0.35) 0%, transparent 44%),
-        radial-gradient(circle at 50% 60%, rgba(253, 232, 239, 0.55) 0%, transparent 55%),
-        var(--cream);
-      padding: 64px 16px 96px;
-      overflow: hidden;
-    }
+      .invitation-shell {
+        position: relative;
+        width: 100%;
+        margin: 0 auto;
+        background:
+          radial-gradient(
+            circle at 12% 6%,
+            rgba(253, 232, 239, 0.92) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 88% 14%,
+            rgba(248, 200, 220, 0.35) 0%,
+            transparent 44%
+          ),
+          radial-gradient(
+            circle at 50% 60%,
+            rgba(253, 232, 239, 0.55) 0%,
+            transparent 55%
+          ),
+          var(--cream);
+        padding: 64px 16px 96px;
+        overflow: hidden;
+      }
 
-    .hero {
-      text-align: center;
-      padding: 8px 4px 24px;
-    }
+      .hero {
+        text-align: center;
+        padding: 8px 4px 24px;
+      }
 
-    .hero-name {
-      margin: 6px 0 16px;
-      font-family: var(--font-script);
-      font-size: clamp(3rem, 12.5vw, 4.9rem);
-      font-weight: 400;
-      line-height: 1.12;
-      color: var(--rose-dark);
-    }
-  </style>
+      .hero-name {
+        margin: 6px 0 16px;
+        font-family: var(--font-script);
+        font-size: clamp(3rem, 12.5vw, 4.9rem);
+        font-weight: 400;
+        line-height: 1.12;
+        color: var(--rose-dark);
+      }
+    </style>
 
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="is-locked">
-
-  <!-- ===================================================================
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="is-locked">
+    <!-- ===================================================================
        SECTION 0: ENVELOPE INTRO (First Screen)
        =================================================================== -->
-  <div id="envelope-screen" class="envelope-screen" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
-    <div class="sky-decor" aria-hidden="true">
-      <svg class="decor-cloud decor-cloud--tl" viewBox="0 0 160 72" width="160" height="72">
-        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.82"/>
-      </svg>
-      <svg class="decor-cloud decor-cloud--br" viewBox="0 0 160 72" width="160" height="72">
-        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.75"/>
-      </svg>
-      <svg class="decor-star decor-star--1" viewBox="0 0 24 24" width="22" height="22">
-        <path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/>
-      </svg>
-      <svg class="decor-star decor-star--2" viewBox="0 0 24 24" width="18" height="18">
-        <path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/>
-      </svg>
-      <img src="images/stickers/hot-air-balloon.webp" alt="" width="176" height="239" loading="lazy" class="decor-balloon">
-    </div>
-
-    <div id="confetti-burst" class="confetti-burst" aria-hidden="true"></div>
-
-    <button id="open-envelope-btn" class="envelope-trigger" type="button" aria-label="Open christening invitation">
-      <div class="envelope-stage">
-        <img
-          src="images/envelope.webp"
-          alt="Pastel pink christening invitation envelope with a ribbon bow and cute teddy bear"
-          width="680"
-          height="453"
-          class="envelope-art"
-          fetchpriority="high"
+    <div
+      id="envelope-screen"
+      class="envelope-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="envelope-title"
+    >
+      <div class="sky-decor" aria-hidden="true">
+        <svg
+          class="decor-cloud decor-cloud--tl"
+          viewBox="0 0 160 72"
+          width="160"
+          height="72"
         >
+          <path
+            d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z"
+            fill="#FFF8F5"
+            opacity="0.82"
+          />
+        </svg>
+        <svg
+          class="decor-cloud decor-cloud--br"
+          viewBox="0 0 160 72"
+          width="160"
+          height="72"
+        >
+          <path
+            d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z"
+            fill="#FFF8F5"
+            opacity="0.75"
+          />
+        </svg>
+        <svg
+          class="decor-star decor-star--1"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+        >
+          <path
+            d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z"
+            fill="#C9A66B"
+          />
+        </svg>
+        <svg
+          class="decor-star decor-star--2"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+        >
+          <path
+            d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z"
+            fill="#C9A66B"
+          />
+        </svg>
+        <img
+          src="images/stickers/hot-air-balloon.webp"
+          alt=""
+          width="176"
+          height="239"
+          loading="lazy"
+          class="decor-balloon"
+        />
       </div>
 
-      <span id="envelope-title" class="envelope-label">You are invited!</span>
-      <span class="tap-hint">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/>
-        </svg>
-        Tap to open
-      </span>
-    </button>
-  </div>
+      <div id="confetti-burst" class="confetti-burst" aria-hidden="true"></div>
 
-  <!-- Floating Sparkling Quick-RSVP Button (opens floating RSVP form modal) -->
-  <button id="rsvp-fab" type="button" class="rsvp-fab btn-sparkle is-hidden" aria-haspopup="dialog" aria-controls="rsvp-modal" aria-label="Open RSVP form">
-    <svg class="fab-sparkle fab-sparkle--1" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-      <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFF8F5"/>
-    </svg>
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
-    </svg>
-    <span>RSVP</span>
-    <svg class="fab-sparkle fab-sparkle--2" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-      <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFE7A3"/>
-    </svg>
-  </button>
-
-  <!-- Floating RSVP Form Modal -->
-  <div id="rsvp-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
-    <div class="rsvp-modal-backdrop" data-close-rsvp></div>
-    <div class="rsvp-modal-dialog">
-      <button id="rsvp-modal-close" class="rsvp-modal-close" type="button" aria-label="Close RSVP form">&times;</button>
-
-      <form id="rsvp-form" class="rsvp-card" novalidate>
-        <h2 id="rsvp-modal-title" class="rsvp-card-title">RSVP</h2>
-        <p class="rsvp-modal-sub">Confirm your attendance for Kierra Venice&rsquo;s christening</p>
-
-        <div class="form-field">
-          <label for="guest-name" class="form-label">Your name</label>
-          <input
-            id="guest-name"
-            name="name"
-            type="text"
-            class="form-input"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-          >
+      <button
+        id="open-envelope-btn"
+        class="envelope-trigger"
+        type="button"
+        aria-label="Open christening invitation"
+      >
+        <div class="envelope-stage">
+          <img
+            src="images/envelope.webp"
+            alt="Pastel pink christening invitation envelope with a ribbon bow and cute teddy bear"
+            width="680"
+            height="453"
+            class="envelope-art"
+            fetchpriority="high"
+          />
         </div>
 
-        <fieldset class="form-field form-fieldset">
-          <legend class="form-label">Are you coming?</legend>
-          <div class="choice-group">
-            <label class="choice-option">
-              <input type="radio" name="attendance" value="Absolutely, wouldn't miss it!" required>
-              <span class="choice-box">
-                <span class="choice-check" aria-hidden="true"></span>
-                <span>Absolutely, wouldn&rsquo;t miss it!</span>
-              </span>
-            </label>
-
-            <label class="choice-option">
-              <input type="radio" name="attendance" value="Can't make it this time.">
-              <span class="choice-box">
-                <span class="choice-check" aria-hidden="true"></span>
-                <span>Can&rsquo;t make it this time.</span>
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
-        <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></p>
-
-        <button id="rsvp-submit-btn" type="submit" class="btn btn-rsvp btn-sheen">
-          RSVP now
-        </button>
-      </form>
+        <span id="envelope-title" class="envelope-label">You are invited!</span>
+        <span class="tap-hint">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="#D98BA3"
+            />
+          </svg>
+          Tap to open
+        </span>
+      </button>
     </div>
-  </div>
 
-  <!-- ===================================================================
+    <!-- Floating Sparkling Quick-RSVP Button (opens floating RSVP form modal) -->
+    <button
+      id="rsvp-fab"
+      type="button"
+      class="rsvp-fab btn-sparkle is-hidden"
+      aria-haspopup="dialog"
+      aria-controls="rsvp-modal"
+      aria-label="Open RSVP form"
+    >
+      <svg
+        class="fab-sparkle fab-sparkle--1"
+        viewBox="0 0 24 24"
+        width="14"
+        height="14"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z"
+          fill="#FFF8F5"
+        />
+      </svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path
+          d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+          fill="currentColor"
+        />
+      </svg>
+      <span>RSVP</span>
+      <svg
+        class="fab-sparkle fab-sparkle--2"
+        viewBox="0 0 24 24"
+        width="12"
+        height="12"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z"
+          fill="#FFE7A3"
+        />
+      </svg>
+    </button>
+
+    <!-- Floating RSVP Form Modal -->
+    <div
+      id="rsvp-modal"
+      class="rsvp-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rsvp-modal-title"
+      hidden
+    >
+      <div class="rsvp-modal-backdrop" data-close-rsvp></div>
+      <div class="rsvp-modal-dialog">
+        <button
+          id="rsvp-modal-close"
+          class="rsvp-modal-close"
+          type="button"
+          aria-label="Close RSVP form"
+        >
+          &times;
+        </button>
+
+        <form id="rsvp-form" class="rsvp-card" novalidate>
+          <h2 id="rsvp-modal-title" class="rsvp-card-title">RSVP</h2>
+          <p class="rsvp-modal-sub">
+            Confirm your attendance for Kierra Venice&rsquo;s christening
+          </p>
+
+          <div class="form-field">
+            <label for="guest-name" class="form-label">Your name</label>
+            <input
+              id="guest-name"
+              name="name"
+              type="text"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <fieldset class="form-field form-fieldset">
+            <legend class="form-label">Are you coming?</legend>
+            <div class="choice-group">
+              <label class="choice-option">
+                <input
+                  type="radio"
+                  name="attendance"
+                  value="Absolutely, wouldn't miss it!"
+                  required
+                />
+                <span class="choice-box">
+                  <span class="choice-check" aria-hidden="true"></span>
+                  <span>Absolutely, wouldn&rsquo;t miss it!</span>
+                </span>
+              </label>
+
+              <label class="choice-option">
+                <input
+                  type="radio"
+                  name="attendance"
+                  value="Can't make it this time."
+                />
+                <span class="choice-box">
+                  <span class="choice-check" aria-hidden="true"></span>
+                  <span>Can&rsquo;t make it this time.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p
+            id="rsvp-feedback"
+            class="rsvp-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <button
+            id="rsvp-submit-btn"
+            type="submit"
+            class="btn btn-rsvp btn-sheen"
+          >
+            RSVP now
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================
        MAIN INVITATION CONTENT (Edge-to-Edge on Mobile)
        =================================================================== -->
-  <main id="invitation-main" class="invitation-page">
-    <div class="invitation-shell">
+    <main id="invitation-main" class="invitation-page">
+      <div class="invitation-shell">
+        <!-- Corner Teddy & Ribbon Illustrations (Top) -->
+        <img
+          src="images/corner-tl.webp"
+          alt=""
+          width="320"
+          height="490"
+          class="corner-art corner-art--tl"
+          aria-hidden="true"
+        />
+        <img
+          src="images/corner-tr.webp"
+          alt=""
+          width="320"
+          height="481"
+          class="corner-art corner-art--tr"
+          aria-hidden="true"
+        />
 
-      <!-- Corner Teddy & Ribbon Illustrations (Top) -->
-      <img src="images/corner-tl.webp" alt="" width="320" height="490" class="corner-art corner-art--tl" aria-hidden="true">
-      <img src="images/corner-tr.webp" alt="" width="320" height="481" class="corner-art corner-art--tr" aria-hidden="true">
+        <!-- Floating Dreamy Background Sparkles & Bottom-Left Growing Bubbles -->
+        <div class="ambient-sparkles" aria-hidden="true">
+          <span class="sparkle-dot s1"></span>
+          <span class="sparkle-dot s2"></span>
+          <span class="sparkle-dot s3"></span>
+          <span class="sparkle-dot s4"></span>
+          <span class="sparkle-dot s5"></span>
+        </div>
+        <div class="bubble-layer" aria-hidden="true">
+          <span class="bubble b1"></span>
+          <span class="bubble b2"></span>
+          <span class="bubble b3"></span>
+          <span class="bubble b4"></span>
+          <span class="bubble b5"></span>
+          <span class="bubble b6"></span>
+          <span class="bubble b7"></span>
+          <span class="bubble b8"></span>
+          <span class="bubble b9"></span>
+          <span class="bubble b10"></span>
+          <span class="bubble b11"></span>
+        </div>
 
-      <!-- Floating Dreamy Background Sparkles & Bottom-Left Growing Bubbles -->
-      <div class="ambient-sparkles" aria-hidden="true">
-        <span class="sparkle-dot s1"></span>
-        <span class="sparkle-dot s2"></span>
-        <span class="sparkle-dot s3"></span>
-        <span class="sparkle-dot s4"></span>
-        <span class="sparkle-dot s5"></span>
-      </div>
-      <div class="bubble-layer" aria-hidden="true">
-        <span class="bubble b1"></span>
-        <span class="bubble b2"></span>
-        <span class="bubble b3"></span>
-        <span class="bubble b4"></span>
-        <span class="bubble b5"></span>
-        <span class="bubble b6"></span>
-        <span class="bubble b7"></span>
-        <span class="bubble b8"></span>
-        <span class="bubble b9"></span>
-      </div>
-
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 1: HERO
            =============================================================== -->
-      <header class="hero reveal">
-        <div class="hero-ornament" aria-hidden="true">
-          <img src="images/stickers/crown.webp" alt="" width="95" height="57" class="sticker-crown">
-        </div>
-
-        <p class="hero-lead">
-          Please join us as we celebrate the christening of our beloved daughter
-        </p>
-
-        <h1 class="hero-name hero-name--shimmer">Kierra Venice</h1>
-
-        <div class="hero-photo-wrap">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <img src="images/stickers/hot-air-balloon.webp" alt="" width="176" height="239" loading="lazy" class="hero-sticker hero-sticker--left" aria-hidden="true">
-          <div class="hero-arch-frame">
+        <header class="hero reveal">
+          <div class="hero-ornament" aria-hidden="true">
             <img
-              src="images/child-photo.webp"
-              alt="Portrait of baby Kierra Venice wearing a pink checkered bow headband"
-              width="600"
-              height="600"
-              class="hero-photo"
-              fetchpriority="high"
-            >
+              src="images/stickers/crown.webp"
+              alt=""
+              width="95"
+              height="57"
+              class="sticker-crown"
+            />
           </div>
-          <img src="images/stickers/angel.webp" alt="" width="114" height="157" loading="lazy" class="hero-sticker hero-sticker--right" aria-hidden="true">
-        </div>
 
-        <div class="hero-meta">
-          <p class="hero-date">December 25, 2026 &bull; 9:00 AM</p>
-          <p class="hero-church">Our Lady of the Most Holy Rosary Parish Church<br><span class="hero-location-sub">Casiguran Central, Sorsogon</span></p>
-        </div>
-
-        <!-- Live Countdown Timer -->
-        <div class="countdown-box" aria-live="polite">
-          <p class="countdown-caption">Counting down to her blessed day</p>
-          <div id="countdown-grid" class="countdown-grid">
-            <div class="countdown-item">
-              <span id="cd-days" class="countdown-num">00</span>
-              <span class="countdown-unit">Days</span>
-            </div>
-            <div class="countdown-item">
-              <span id="cd-hours" class="countdown-num">00</span>
-              <span class="countdown-unit">Hours</span>
-            </div>
-            <div class="countdown-item">
-              <span id="cd-minutes" class="countdown-num">00</span>
-              <span class="countdown-unit">Mins</span>
-            </div>
-            <div class="countdown-item countdown-item--pulse">
-              <span id="cd-seconds" class="countdown-num">00</span>
-              <span class="countdown-unit">Secs</span>
-            </div>
-          </div>
-          <p id="countdown-arrived" class="countdown-arrived" hidden>
-            Today is the blessed day! We cannot wait to celebrate with you.
+          <p class="hero-lead">
+            Please join us as we celebrate the christening of our beloved
+            daughter
           </p>
+
+          <h1 class="hero-name hero-name--shimmer">Kierra Venice</h1>
+
+          <div class="hero-photo-wrap">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <img
+              src="images/stickers/hot-air-balloon.webp"
+              alt=""
+              width="176"
+              height="239"
+              loading="lazy"
+              class="hero-sticker hero-sticker--left"
+              aria-hidden="true"
+            />
+            <div class="hero-arch-frame">
+              <img
+                src="images/child-photo.webp"
+                alt="Portrait of baby Kierra Venice wearing a pink checkered bow headband"
+                width="600"
+                height="600"
+                class="hero-photo"
+                fetchpriority="high"
+              />
+            </div>
+            <img
+              src="images/stickers/angel.webp"
+              alt=""
+              width="114"
+              height="157"
+              loading="lazy"
+              class="hero-sticker hero-sticker--right"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="hero-meta">
+            <p class="hero-date">December 25, 2026 &bull; 9:00 AM</p>
+            <p class="hero-church">
+              Our Lady of the Most Holy Rosary Parish Church<br /><span
+                class="hero-location-sub"
+                >Casiguran Central, Sorsogon</span
+              >
+            </p>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div class="countdown-box" aria-live="polite">
+            <p class="countdown-caption">Counting down to her blessed day</p>
+            <div id="countdown-grid" class="countdown-grid">
+              <div class="countdown-item">
+                <span id="cd-days" class="countdown-num">00</span>
+                <span class="countdown-unit">Days</span>
+              </div>
+              <div class="countdown-item">
+                <span id="cd-hours" class="countdown-num">00</span>
+                <span class="countdown-unit">Hours</span>
+              </div>
+              <div class="countdown-item">
+                <span id="cd-minutes" class="countdown-num">00</span>
+                <span class="countdown-unit">Mins</span>
+              </div>
+              <div class="countdown-item countdown-item--pulse">
+                <span id="cd-seconds" class="countdown-num">00</span>
+                <span class="countdown-unit">Secs</span>
+              </div>
+            </div>
+            <p id="countdown-arrived" class="countdown-arrived" hidden>
+              Today is the blessed day! We cannot wait to celebrate with you.
+            </p>
+          </div>
+        </header>
+
+        <div class="section-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="#D98BA3"
+            />
+          </svg>
+          <span></span>
         </div>
-      </header>
 
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/></svg>
-        <span></span>
-      </div>
-
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 2: LOCATION GUIDE
            =============================================================== -->
-      <section class="section reveal" aria-labelledby="heading-location">
-        <img src="images/stickers/ribbon-swag.webp" alt="" width="211" height="147" loading="lazy" class="section-sticker section-sticker--swag" aria-hidden="true">
-        <h2 id="heading-location" class="section-title">Location Guide</h2>
-        <p class="section-subtitle">Where we will gather in prayer and joy</p>
+        <section class="section reveal" aria-labelledby="heading-location">
+          <img
+            src="images/stickers/ribbon-swag.webp"
+            alt=""
+            width="211"
+            height="147"
+            loading="lazy"
+            class="section-sticker section-sticker--swag"
+            aria-hidden="true"
+          />
+          <h2 id="heading-location" class="section-title">Location Guide</h2>
+          <p class="section-subtitle">Where we will gather in prayer and joy</p>
 
-        <div class="location-grid reveal-stagger">
-          <!-- Ceremony Card -->
-          <article class="info-card">
-            <span class="card-badge">Ceremony</span>
-            <img src="images/stickers/baptismal-font.webp" alt="" width="110" height="120" loading="lazy" class="card-corner-sticker" aria-hidden="true">
-            <img
-              src="images/church.webp"
-              alt="Cute illustrated church for the christening ceremony"
-              width="560"
-              height="373"
-              loading="lazy"
-              class="location-img"
-            >
-            <p class="location-time">AT 9:00 AM | FRIDAY</p>
-            <h3 class="location-name">Our Lady of the Most Holy Rosary Parish Church</h3>
-            <p class="location-address">Casiguran Central, Sorsogon</p>
-            <!-- PLACEHOLDER: Optional — replace with exact pinned Google Maps URL -->
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Our+Lady+of+the+Most+Holy+Rosary+Parish+Church+Casiguran+Sorsogon"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sheen"
-            >
-              View on Google Maps
-            </a>
-          </article>
+          <div class="location-grid reveal-stagger">
+            <!-- Ceremony Card -->
+            <article class="info-card">
+              <span class="card-badge">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="13"
+                  height="13"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2L4 7v2h16V7l-8-5zm-6 9v9h4v-5h4v5h4v-9H6z"
+                    fill="currentColor"
+                  />
+                </svg>
+                Ceremony
+              </span>
+              <div class="location-visual">
+                <img
+                  src="images/stickers/baptismal-font.webp"
+                  alt=""
+                  width="110"
+                  height="120"
+                  loading="lazy"
+                  class="card-corner-sticker"
+                  aria-hidden="true"
+                />
+                <img
+                  src="images/church.webp"
+                  alt="Cute illustrated church for the christening ceremony"
+                  width="560"
+                  height="373"
+                  loading="lazy"
+                  class="location-img"
+                />
+              </div>
+              <p class="location-time">AT 9:00 AM | FRIDAY</p>
+              <h3 class="location-name">
+                Our Lady of the Most Holy Rosary Parish Church
+              </h3>
+              <p class="location-address">Casiguran Central, Sorsogon</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=12.874360310431147, 124.00851034934715"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sheen"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
+                    fill="currentColor"
+                  />
+                </svg>
+                View on Google Maps
+              </a>
+            </article>
 
-          <!-- Reception Venue Card -->
-          <article class="info-card">
-            <span class="card-badge">Reception</span>
-            <img src="images/stickers/balloons.webp" alt="" width="153" height="184" loading="lazy" class="card-corner-sticker" aria-hidden="true">
-            <img
-              src="images/venue.webp"
-              alt="Cute illustrated reception house for Hije’s Residence"
-              width="560"
-              height="481"
-              loading="lazy"
-              class="location-img"
-            >
-            <p class="location-time">FOLLOWING THE CEREMONY</p>
-            <h3 class="location-name">Hije&rsquo;s Residence</h3>
-            <p class="location-address">Ponong, Casiguran, Sorsogon (Behind the Church)</p>
-            <!-- PLACEHOLDER: Optional — replace with exact pinned Google Maps URL -->
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Ponong+Casiguran+Sorsogon"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sheen"
-            >
-              View on Google Maps
-            </a>
-          </article>
+            <div class="location-connector" aria-hidden="true">
+              <span class="connector-line"></span>
+              <span class="connector-pill">Then celebrate with us</span>
+              <span class="connector-line"></span>
+            </div>
+
+            <!-- Reception Venue Card -->
+            <article class="info-card">
+              <span class="card-badge">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="13"
+                  height="13"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"
+                    fill="currentColor"
+                  />
+                </svg>
+                Reception
+              </span>
+              <div class="location-visual location-visual--venue">
+                <img
+                  src="images/stickers/balloons.webp"
+                  alt=""
+                  width="153"
+                  height="184"
+                  loading="lazy"
+                  class="card-corner-sticker"
+                  aria-hidden="true"
+                />
+                <img
+                  src="images/venue.webp"
+                  alt="Cute illustrated reception house for Hije’s Residence"
+                  width="560"
+                  height="481"
+                  loading="lazy"
+                  class="location-img"
+                />
+              </div>
+              <p class="location-time">FOLLOWING THE CEREMONY</p>
+              <h3 class="location-name">Hije&rsquo;s Residence</h3>
+              <p class="location-address">
+                Ponong, Casiguran, Sorsogon (Behind the Church)
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=12.892072691960955, 124.0306642014956"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sheen"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
+                    fill="currentColor"
+                  />
+                </svg>
+                View on Google Maps
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <div class="section-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z"
+              fill="#C9A66B"
+            />
+          </svg>
+          <span></span>
         </div>
-      </section>
 
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/></svg>
-        <span></span>
-      </div>
-
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 3: DRESS CODE
            =============================================================== -->
-      <section class="section reveal" aria-labelledby="heading-dresscode">
-        <img src="images/stickers/bow-1.webp" alt="" width="126" height="117" loading="lazy" class="section-sticker section-sticker--sm" aria-hidden="true">
-        <h2 id="heading-dresscode" class="section-title">Dress Code</h2>
-        <p class="dresscode-theme">White, Pink &amp; Neutral Tones</p>
+        <section class="section reveal" aria-labelledby="heading-dresscode">
+          <img
+            src="images/stickers/bow-1.webp"
+            alt=""
+            width="126"
+            height="117"
+            loading="lazy"
+            class="section-sticker section-sticker--sm"
+            aria-hidden="true"
+          />
+          <h2 id="heading-dresscode" class="section-title">Dress Code</h2>
+          <p class="dresscode-theme">White, Pink &amp; Neutral Tones</p>
 
-        <div class="dresscode-grid reveal-stagger">
-          <article class="dresscode-card">
-            <img
-              src="images/dresscode-guests.webp"
-              alt="Cute illustration for Guests Dress Code: Neutral Colors"
-              width="520"
-              height="719"
-              loading="lazy"
-              class="dresscode-img"
-            >
-            <div class="palette-dots" aria-label="Neutral color palette">
-              <span class="dot" style="background:#FFF8F5" title="Cream"></span>
-              <span class="dot" style="background:#E6C9A2" title="Sand"></span>
-              <span class="dot" style="background:#D6B28B" title="Warm Beige"></span>
-              <span class="dot" style="background:#7A5643" title="Mocha Brown"></span>
-              <span class="dot" style="background:#8D9468" title="Olive"></span>
-            </div>
-          </article>
+          <div class="dresscode-grid">
+            <article class="dresscode-card slide-from-left">
+              <div class="dresscode-visual dresscode-visual--guests">
+                <img
+                  src="images/dresscode-guests.webp"
+                  alt="Cute illustration for Guests Dress Code: Neutral Colors"
+                  width="520"
+                  height="719"
+                  loading="lazy"
+                  class="dresscode-img"
+                />
+              </div>
+              <div class="palette-dots" aria-label="Neutral color palette">
+                <span
+                  class="dot"
+                  style="background: #fff8f5"
+                  title="Cream"
+                ></span>
+                <span
+                  class="dot"
+                  style="background: #e6c9a2"
+                  title="Sand"
+                ></span>
+                <span
+                  class="dot"
+                  style="background: #d6b28b"
+                  title="Warm Beige"
+                ></span>
+                <span
+                  class="dot"
+                  style="background: #7a5643"
+                  title="Mocha Brown"
+                ></span>
+                <span
+                  class="dot"
+                  style="background: #8d9468"
+                  title="Olive"
+                ></span>
+              </div>
+              <span class="dresscode-pill">Guests &bull; Neutral Colors</span>
+            </article>
 
-          <article class="dresscode-card dresscode-card--godparents">
-            <img
-              src="images/dresscode-godparents.webp"
-              alt="Cute illustration for Godparents Dress Code: White or Pink Attire"
-              width="520"
-              height="796"
-              loading="lazy"
-              class="dresscode-img"
+            <article
+              class="dresscode-card dresscode-card--godparents slide-from-right"
             >
-            <div class="palette-dots" aria-label="Godparents white and pink palette">
-              <span class="dot dot--white" title="Pure White"></span>
-              <span class="dot" style="background:#FDE8EF" title="Blush Pink"></span>
-              <span class="dot" style="background:#F8C8DC" title="Pastel Pink"></span>
-            </div>
-          </article>
+              <div class="dresscode-visual dresscode-visual--godparents">
+                <img
+                  src="images/dresscode-godparents.webp"
+                  alt="Cute illustration for Godparents Dress Code: White or Pink Attire"
+                  width="520"
+                  height="796"
+                  loading="lazy"
+                  class="dresscode-img"
+                />
+              </div>
+              <div
+                class="palette-dots"
+                aria-label="Godparents white and pink palette"
+              >
+                <span class="dot dot--white" title="Pure White"></span>
+                <span
+                  class="dot"
+                  style="background: #fde8ef"
+                  title="Blush Pink"
+                ></span>
+                <span
+                  class="dot"
+                  style="background: #f8c8dc"
+                  title="Pastel Pink"
+                ></span>
+              </div>
+              <span class="dresscode-pill dresscode-pill--pink"
+                >Godparents &bull; White or Pink</span
+              >
+            </article>
+          </div>
+        </section>
+
+        <div class="section-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="#D98BA3"
+            />
+          </svg>
+          <span></span>
         </div>
-      </section>
 
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/></svg>
-        <span></span>
-      </div>
-
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 4B: HEALTH PROTOCOL
            =============================================================== -->
-      <section class="section reveal" aria-labelledby="heading-protocol">
-        <h2 id="heading-protocol" class="section-title">Health Protocol</h2>
-        <p class="section-subtitle">With love, please help us keep baby Kierra Venice safe and healthy</p>
+        <section class="section reveal" aria-labelledby="heading-protocol">
+          <h2 id="heading-protocol" class="section-title">Health Protocol</h2>
+          <p class="section-subtitle">
+            With love, please help us keep baby Kierra Venice safe and healthy
+          </p>
 
-        <ul class="protocol-grid reveal-stagger">
-          <li class="protocol-card">
-            <span class="protocol-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M9 14c1.2 1 4.8 1 6 0M5.5 5.5l13 13"/>
-              </svg>
-            </span>
-            <span class="protocol-text">No kissing the baby</span>
-          </li>
-          <li class="protocol-card">
-            <span class="protocol-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.5C8.5 7 6 10.4 6 14a6 6 0 0 0 12 0c0-3.6-2.5-7-6-11.5z"/>
-              </svg>
-            </span>
-            <span class="protocol-text">Sanitize your hands</span>
-          </li>
-          <li class="protocol-card">
-            <span class="protocol-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="13" width="12" height="3.5" rx="1"/>
-                <path d="M18 13v3.5M18 9c0-1.5 1.5-1.5 1.5-3M5 5l14 14"/>
-              </svg>
-            </span>
-            <span class="protocol-text">No smoking</span>
-          </li>
-          <li class="protocol-card">
-            <span class="protocol-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 10c0-1.5 2.5-2.5 6-2.5s6 1 6 2.5v3.5c0 2.8-2.7 5-6 5s-6-2.2-6-5V10z"/>
-                <path d="M6 11H3.5a1.5 1.5 0 0 0 0 3H6M18 11h2.5a1.5 1.5 0 0 1 0 3H18"/>
-              </svg>
-            </span>
-            <span class="protocol-text">Wear a mask</span>
-          </li>
-        </ul>
-      </section>
+          <ul class="protocol-grid reveal-stagger">
+            <li class="protocol-card">
+              <span class="protocol-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 14c1.2 1 4.8 1 6 0M5.5 5.5l13 13" />
+                </svg>
+              </span>
+              <span class="protocol-text">No kissing the baby</span>
+            </li>
+            <li class="protocol-card">
+              <span class="protocol-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2.5C8.5 7 6 10.4 6 14a6 6 0 0 0 12 0c0-3.6-2.5-7-6-11.5z"
+                  />
+                </svg>
+              </span>
+              <span class="protocol-text">Sanitize your hands</span>
+            </li>
+            <li class="protocol-card">
+              <span class="protocol-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="13" width="12" height="3.5" rx="1" />
+                  <path d="M18 13v3.5M18 9c0-1.5 1.5-1.5 1.5-3M5 5l14 14" />
+                </svg>
+              </span>
+              <span class="protocol-text">No smoking</span>
+            </li>
+            <li class="protocol-card">
+              <span class="protocol-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M6 10c0-1.5 2.5-2.5 6-2.5s6 1 6 2.5v3.5c0 2.8-2.7 5-6 5s-6-2.2-6-5V10z"
+                  />
+                  <path
+                    d="M6 11H3.5a1.5 1.5 0 0 0 0 3H6M18 11h2.5a1.5 1.5 0 0 1 0 3H18"
+                  />
+                </svg>
+              </span>
+              <span class="protocol-text">Wear a mask</span>
+            </li>
+          </ul>
+        </section>
 
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/></svg>
-        <span></span>
-      </div>
+        <div class="section-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z"
+              fill="#C9A66B"
+            />
+          </svg>
+          <span></span>
+        </div>
 
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 4C: GIFT GUIDE
            =============================================================== -->
-      <section class="section reveal" aria-labelledby="heading-gifts">
-        <img src="images/stickers/gift-box.webp" alt="" width="86" height="113" loading="lazy" class="section-sticker section-sticker--sm" aria-hidden="true">
-        <h2 id="heading-gifts" class="section-title">Gift Guide</h2>
-        <p class="section-subtitle">
-          Your prayers and presence are more than enough, yet if you wish to give a token of love:
-        </p>
+        <section class="section reveal" aria-labelledby="heading-gifts">
+          <img
+            src="images/stickers/gift-box.webp"
+            alt=""
+            width="86"
+            height="113"
+            loading="lazy"
+            class="section-sticker section-sticker--sm"
+            aria-hidden="true"
+          />
+          <h2 id="heading-gifts" class="section-title">Gift Guide</h2>
+          <p class="section-subtitle">
+            Your prayers and presence are more than enough, yet if you wish to
+            give a token of love:
+          </p>
 
-        <ul class="gift-grid reveal-stagger">
-          <li class="gift-pill">Monetary gift</li>
-          <li class="gift-pill">EQ Diapers (Small &ndash; Medium)</li>
-          <li class="gift-pill">Baby clothes (6&ndash;12 months)</li>
-          <li class="gift-pill">EQ Wipes</li>
-          <li class="gift-pill">Bonna (0&ndash;6 months)</li>
-          <li class="gift-pill">Cetaphil Shampoo / Lotion</li>
-        </ul>
-      </section>
+          <ul class="gift-grid reveal-stagger">
+            <li class="gift-pill">Monetary gift</li>
+            <li class="gift-pill">EQ Diapers (Small &ndash; Medium)</li>
+            <li class="gift-pill">Baby clothes (6&ndash;12 months)</li>
+            <li class="gift-pill">EQ Wipes</li>
+            <li class="gift-pill">Bonna (0&ndash;6 months)</li>
+            <li class="gift-pill">Cetaphil Shampoo / Lotion</li>
+          </ul>
+        </section>
 
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/></svg>
-        <span></span>
-      </div>
+        <div class="section-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="#D98BA3"
+            />
+          </svg>
+          <span></span>
+        </div>
 
-      <!-- ===============================================================
+        <!-- ===============================================================
            SECTION 5: RSVP
            Configure endpoint in script.js -> EVENT_CONFIG.rsvpEndpoint
            =============================================================== -->
-      <section id="rsvp-section" class="section rsvp-section reveal" aria-labelledby="heading-rsvp">
-        <img src="images/stickers/roses-mid.webp" alt="" width="167" height="121" loading="lazy" class="section-sticker" aria-hidden="true">
-        <!-- PLACEHOLDER: Update RSVP deadline date -->
-        <h2 id="heading-rsvp" class="section-title">RSVP by [RSVP DATE]</h2>
-        <p class="rsvp-note">Please confirm your attendance on or before the date</p>
+        <section
+          id="rsvp-section"
+          class="section rsvp-section reveal"
+          aria-labelledby="heading-rsvp"
+        >
+          <img
+            src="images/stickers/roses-mid.webp"
+            alt=""
+            width="167"
+            height="121"
+            loading="lazy"
+            class="section-sticker"
+            aria-hidden="true"
+          />
+          <!-- PLACEHOLDER: Update RSVP deadline date -->
+          <h2 id="heading-rsvp" class="section-title">RSVP by [RSVP DATE]</h2>
+          <p class="rsvp-note">
+            Please confirm your attendance on or before the date
+          </p>
 
-        <button id="rsvp-section-btn" type="button" class="btn btn-rsvp btn-rsvp--trigger btn-sparkle btn-sheen" aria-haspopup="dialog" aria-controls="rsvp-modal">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFE7A3"/>
-          </svg>
-          <span>Tap to RSVP Now</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFF8F5"/>
-          </svg>
-        </button>
+          <button
+            id="rsvp-section-btn"
+            type="button"
+            class="btn btn-rsvp btn-rsvp--trigger btn-sparkle btn-sheen"
+            aria-haspopup="dialog"
+            aria-controls="rsvp-modal"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z"
+                fill="#FFE7A3"
+              />
+            </svg>
+            <span>Tap to RSVP Now</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z"
+                fill="#FFF8F5"
+              />
+            </svg>
+          </button>
 
-        <div class="rsvp-closing-stickers" aria-hidden="true">
-          <img src="images/stickers/heart-cross.webp" alt="" width="104" height="134" loading="lazy" class="sticker-inline">
-          <img src="images/stickers/baby-bottle.webp" alt="" width="70" height="102" loading="lazy" class="sticker-inline">
-        </div>
+          <div class="rsvp-closing-stickers" aria-hidden="true">
+            <img
+              src="images/stickers/heart-cross.webp"
+              alt=""
+              width="104"
+              height="134"
+              loading="lazy"
+              class="sticker-inline"
+            />
+            <img
+              src="images/stickers/baby-bottle.webp"
+              alt=""
+              width="70"
+              height="102"
+              loading="lazy"
+              class="sticker-inline"
+            />
+          </div>
 
-        <p class="closing-blessing">
-          Your love, prayers, and presence are the sweetest gifts of all.
-        </p>
-      </section>
+          <p class="closing-blessing">
+            Your love, prayers, and presence are the sweetest gifts of all.
+          </p>
+        </section>
 
-      <!-- Corner Teddy & Ribbon Illustrations (Bottom) -->
-      <img src="images/corner-bl.webp" alt="" width="320" height="480" loading="lazy" class="corner-art corner-art--bl" aria-hidden="true">
-      <img src="images/corner-br.webp" alt="" width="320" height="487" loading="lazy" class="corner-art corner-art--br" aria-hidden="true">
-    </div>
-  </main>
+        <!-- Corner Teddy & Ribbon Illustrations (Bottom) -->
+        <img
+          src="images/corner-bl.webp"
+          alt=""
+          width="320"
+          height="480"
+          loading="lazy"
+          class="corner-art corner-art--bl"
+          aria-hidden="true"
+        />
+        <img
+          src="images/corner-br.webp"
+          alt=""
+          width="320"
+          height="487"
+          loading="lazy"
+          class="corner-art corner-art--br"
+          aria-hidden="true"
+        />
+      </div>
+    </main>
 
-  <script src="script.js" defer></script>
-</body>
+    <script src="script.js" defer></script>
+  </body>
 </html>
