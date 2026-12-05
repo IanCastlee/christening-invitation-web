@@ -1,68 +1,29 @@
 /* =========================================================================
-   CONFIGURATION — Edit Godparents & RSVP endpoint here
+   CONFIGURATION — Event Date & RSVP Endpoint
    ========================================================================= */
 const EVENT_CONFIG = {
   // Event date & time in ISO format (+08:00 Philippine Time)
   eventDateISO: '2026-12-25T09:00:00+08:00',
 
-  // Easy-to-edit Godparents lists
-  godparents: {
-    ninang: [
-      'Ninang 1',
-      'Ninang 2',
-      'Ninang 3'
-    ],
-    ninong: [
-      'Ninong 1',
-      'Ninong 2',
-      'Ninong 3'
-    ]
-  },
+  // Google Apps Script Web App endpoint for RSVP submissions
+  rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwbry7ET8I8babBdlbos6P44fYaDY5lv-lshTYZwTjrKT2bELkpkO9r7qxVwB-m-Z4b/exec',
 
-  // PLACEHOLDER: Paste your Google Apps Script Web App URL or Formspree endpoint here
-  // Example Formspree: 'https://formspree.io/f/xxxxxxxx'
-  // Example Google Apps Script: 'https://script.google.com/macros/s/xxxxx/exec'
-  rsvpEndpoint: '',
-
-  // Background music is hidden/optional (set to true if you want silent-start chime on tap)
-  enableMusic: false
+  // Background music plays softly on tap (no visible toggle button)
+  enableMusic: true
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  initGodparents();
   initCountdown();
   initRevealObserver(prefersReducedMotion);
-  initEnvelope(prefersReducedMotion);
+  initEnvelopeAndMusic(prefersReducedMotion);
   initRsvpModal();
   initRsvpForm();
 });
 
 /* -------------------------------------------------------------------------
-   1. Populate Godparents from simple arrays
-   ------------------------------------------------------------------------- */
-function initGodparents() {
-  renderNameList('ninang-list', EVENT_CONFIG.godparents.ninang);
-  renderNameList('ninong-list', EVENT_CONFIG.godparents.ninong);
-}
-
-function renderNameList(elementId, names) {
-  const listEl = document.getElementById(elementId);
-  if (!listEl || !Array.isArray(names)) return;
-
-  listEl.innerHTML = '';
-  const fragment = document.createDocumentFragment();
-  names.forEach((name) => {
-    const li = document.createElement('li');
-    li.textContent = name;
-    fragment.appendChild(li);
-  });
-  listEl.appendChild(fragment);
-}
-
-/* -------------------------------------------------------------------------
-   2. Live Countdown Timer
+   1. Live Countdown Timer
    ------------------------------------------------------------------------- */
 function initCountdown() {
   const daysEl = document.getElementById('cd-days');
@@ -102,7 +63,7 @@ function initCountdown() {
 }
 
 /* -------------------------------------------------------------------------
-   3. Scroll Fade-In (IntersectionObserver)
+   2. Scroll Fade-In (IntersectionObserver)
    ------------------------------------------------------------------------- */
 function initRevealObserver(prefersReducedMotion) {
   const targets = document.querySelectorAll('.reveal');
@@ -129,9 +90,9 @@ function initRevealObserver(prefersReducedMotion) {
 }
 
 /* -------------------------------------------------------------------------
-   4. Section 0: Envelope Intro + Confetti Sparkle Burst
+   3. Section 0: Envelope Intro + Confetti Burst + Background Lullaby (No Button)
    ------------------------------------------------------------------------- */
-function initEnvelope(prefersReducedMotion) {
+function initEnvelopeAndMusic(prefersReducedMotion) {
   const screen = document.getElementById('envelope-screen');
   const openBtn = document.getElementById('open-envelope-btn');
   const rsvpFab = document.getElementById('rsvp-fab');
@@ -141,6 +102,7 @@ function initEnvelope(prefersReducedMotion) {
     return;
   }
 
+  const musicPlayer = createLullabyPlayer();
   let opened = false;
 
   const revealInvitation = () => {
@@ -162,6 +124,10 @@ function initEnvelope(prefersReducedMotion) {
     if (opened) return;
     opened = true;
 
+    if (EVENT_CONFIG.enableMusic) {
+      musicPlayer.start();
+    }
+
     if (prefersReducedMotion) {
       revealInvitation();
       return;
@@ -171,6 +137,84 @@ function initEnvelope(prefersReducedMotion) {
     launchConfettiBurst();
     setTimeout(revealInvitation, 620);
   });
+}
+
+/* Gentle, clear Web Audio music-box lullaby (0 KB download, no visible button) */
+function createLullabyPlayer() {
+  let ctx = null;
+  let loopTimer = null;
+  let playing = false;
+
+  const melody = [
+    [523.25, 0.5], [659.25, 0.5], [783.99, 1.0],
+    [523.25, 0.5], [659.25, 0.5], [783.99, 1.0],
+    [880.00, 0.5], [783.99, 0.5], [659.25, 0.5], [587.33, 0.5],
+    [523.25, 1.2], [0, 0.5],
+    [659.25, 0.5], [587.33, 0.5], [523.25, 1.0],
+    [587.33, 0.5], [659.25, 0.5], [523.25, 1.4], [0, 0.7]
+  ];
+
+  const schedulePass = () => {
+    if (!ctx || !playing) return;
+    let time = ctx.currentTime + 0.05;
+    let totalDuration = 0;
+
+    melody.forEach(([freq, beats]) => {
+      const dur = beats * 0.65;
+      if (freq > 0) {
+        // Warm fundamental chime (boosted slightly for clear listening)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(0.13, time + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.96);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+
+        // Soft sparkle overtone an octave higher
+        const overOsc = ctx.createOscillator();
+        const overGain = ctx.createGain();
+        overOsc.type = 'triangle';
+        overOsc.frequency.setValueAtTime(freq * 2, time);
+        overGain.gain.setValueAtTime(0.0001, time);
+        overGain.gain.exponentialRampToValueAtTime(0.035, time + 0.025);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.65);
+        overOsc.connect(overGain);
+        overGain.connect(ctx.destination);
+        overOsc.start(time);
+        overOsc.stop(time + dur);
+      }
+      time += dur;
+      totalDuration += dur;
+    });
+
+    loopTimer = setTimeout(schedulePass, totalDuration * 1000);
+  };
+
+  // Pause politely when tab/browser is minimized
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx || !playing) return;
+    if (document.hidden) {
+      ctx.suspend();
+    } else {
+      ctx.resume();
+    }
+  });
+
+  return {
+    start() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx || playing) return;
+      ctx = ctx || new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+      playing = true;
+      schedulePass();
+    }
+  };
 }
 
 function launchConfettiBurst() {
@@ -199,7 +243,7 @@ function launchConfettiBurst() {
 }
 
 /* -------------------------------------------------------------------------
-   5. Floating RSVP Modal Controller
+   4. Floating RSVP Modal Controller
    ------------------------------------------------------------------------- */
 function initRsvpModal() {
   const modal = document.getElementById('rsvp-modal');
@@ -245,7 +289,7 @@ function initRsvpModal() {
 }
 
 /* -------------------------------------------------------------------------
-   6. Interactive RSVP Form Handler
+   5. Interactive RSVP Form Handler (Always sends guests: 1)
    ------------------------------------------------------------------------- */
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
@@ -263,12 +307,10 @@ function initRsvpForm() {
     e.preventDefault();
 
     const nameInput = document.getElementById('guest-name');
-    const countInput = document.getElementById('guest-count');
     const selected = form.querySelector('input[name="attendance"]:checked');
 
     const guestName = nameInput ? nameInput.value.trim() : '';
     const attendance = selected ? selected.value : '';
-    const guestCount = countInput ? Number(countInput.value || 1) : 1;
 
     if (!guestName) {
       showMessage('Please enter your name.', true);
@@ -296,13 +338,16 @@ function initRsvpForm() {
     submitBtn.textContent = 'Sending...';
 
     try {
+      const isAppsScript = endpoint.includes('script.google.com');
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: isAppsScript
+          ? { 'Content-Type': 'text/plain;charset=utf-8' }
+          : { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: guestName,
           attendance,
-          guests: guestCount,
+          guests: 1,
           submittedAt: new Date().toISOString()
         })
       });

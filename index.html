@@ -311,19 +311,6 @@
           </div>
         </fieldset>
 
-        <div class="form-field">
-          <label for="guest-count" class="form-label">Number of guests <span class="form-optional">(optional)</span></label>
-          <input
-            id="guest-count"
-            name="guests"
-            type="number"
-            min="1"
-            max="10"
-            value="1"
-            class="form-input"
-          >
-        </div>
-
         <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></p>
 
         <button id="rsvp-submit-btn" type="submit" class="btn btn-rsvp btn-sheen">
@@ -343,13 +330,24 @@
       <img src="images/corner-tl.webp" alt="" width="320" height="490" class="corner-art corner-art--tl" aria-hidden="true">
       <img src="images/corner-tr.webp" alt="" width="320" height="481" class="corner-art corner-art--tr" aria-hidden="true">
 
-      <!-- Floating Dreamy Background Sparkles -->
+      <!-- Floating Dreamy Background Sparkles & Bottom-Left Growing Bubbles -->
       <div class="ambient-sparkles" aria-hidden="true">
         <span class="sparkle-dot s1"></span>
         <span class="sparkle-dot s2"></span>
         <span class="sparkle-dot s3"></span>
         <span class="sparkle-dot s4"></span>
         <span class="sparkle-dot s5"></span>
+      </div>
+      <div class="bubble-layer" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+        <span class="bubble b6"></span>
+        <span class="bubble b7"></span>
+        <span class="bubble b8"></span>
+        <span class="bubble b9"></span>
       </div>
 
       <!-- ===============================================================
@@ -490,45 +488,7 @@
       </div>
 
       <!-- ===============================================================
-           SECTION 3: GODPARENTS
-           Easy to edit: update the arrays in script.js -> EVENT_CONFIG.godparents
-           =============================================================== -->
-      <section class="section reveal" aria-labelledby="heading-godparents">
-        <img src="images/stickers/teddy-cross.webp" alt="" width="136" height="157" loading="lazy" class="section-sticker" aria-hidden="true">
-        <h2 id="heading-godparents" class="section-title">Godparents</h2>
-        <p class="section-subtitle">Guiding lights for our little princess</p>
-
-        <div class="godparents-grid reveal-stagger">
-          <div class="godparent-card">
-            <h3 class="godparent-role">Ninang</h3>
-            <!-- Populated from EVENT_CONFIG.godparents.ninang in script.js -->
-            <ul id="ninang-list" class="godparent-list">
-              <li>Ninang 1</li>
-              <li>Ninang 2</li>
-              <li>Ninang 3</li>
-            </ul>
-          </div>
-
-          <div class="godparent-card">
-            <h3 class="godparent-role">Ninong</h3>
-            <!-- Populated from EVENT_CONFIG.godparents.ninong in script.js -->
-            <ul id="ninong-list" class="godparent-list">
-              <li>Ninong 1</li>
-              <li>Ninong 2</li>
-              <li>Ninong 3</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/></svg>
-        <span></span>
-      </div>
-
-      <!-- ===============================================================
-           SECTION 4: DRESS CODE
+           SECTION 3: DRESS CODE
            =============================================================== -->
       <section class="section reveal" aria-labelledby="heading-dresscode">
         <img src="images/stickers/bow-1.webp" alt="" width="126" height="117" loading="lazy" class="section-sticker section-sticker--sm" aria-hidden="true">
@@ -539,33 +499,30 @@
           <article class="dresscode-card">
             <img
               src="images/dresscode-guests.webp"
-              alt="Neutral color smart casual attire guide for guests"
-              width="640"
-              height="420"
+              alt="Cute illustration for Guests Dress Code: Neutral Colors"
+              width="520"
+              height="719"
               loading="lazy"
               class="dresscode-img"
             >
-            <h3 class="dresscode-subheading">Guests</h3>
-            <p class="dresscode-note">Neutral color attire</p>
             <div class="palette-dots" aria-label="Neutral color palette">
               <span class="dot" style="background:#FFF8F5" title="Cream"></span>
-              <span class="dot" style="background:#EAE0D5" title="Beige"></span>
-              <span class="dot" style="background:#D6C4B0" title="Warm Taupe"></span>
-              <span class="dot" style="background:#C9A66B" title="Champagne Gold"></span>
+              <span class="dot" style="background:#E6C9A2" title="Sand"></span>
+              <span class="dot" style="background:#D6B28B" title="Warm Beige"></span>
+              <span class="dot" style="background:#7A5643" title="Mocha Brown"></span>
+              <span class="dot" style="background:#8D9468" title="Olive"></span>
             </div>
           </article>
 
           <article class="dresscode-card dresscode-card--godparents">
             <img
               src="images/dresscode-godparents.webp"
-              alt="White or pink casual attire guide for godparents"
-              width="640"
-              height="420"
+              alt="Cute illustration for Godparents Dress Code: White or Pink Attire"
+              width="520"
+              height="796"
               loading="lazy"
               class="dresscode-img"
             >
-            <h3 class="dresscode-subheading">Godparents</h3>
-            <p class="dresscode-note">We encourage you to wear white or pink casual attire</p>
             <div class="palette-dots" aria-label="Godparents white and pink palette">
               <span class="dot dot--white" title="Pure White"></span>
               <span class="dot" style="background:#FDE8EF" title="Blush Pink"></span>
