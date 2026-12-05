@@ -119,44 +119,7 @@
     .envelope-stage {
       position: relative;
       width: min(340px, 86vw);
-      perspective: 1100px;
       animation: envelopeFloat 4s ease-in-out infinite;
-    }
-
-    .envelope-card-preview {
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 22%;
-      height: 60%;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F5 100%);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      box-shadow: 0 12px 26px rgba(166, 77, 106, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 1;
-      opacity: 0;
-      transform: translateY(24px) scale(0.96);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 16%;
-      left: 16%;
-      right: 16%;
-      height: 36%;
-      background: linear-gradient(180deg, #F8C8DC 0%, #F4B3CD 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      z-index: 3;
-      opacity: 0;
-      pointer-events: none;
     }
 
     .envelope-art {
@@ -164,7 +127,7 @@
       z-index: 2;
       width: 100%;
       filter: drop-shadow(0 20px 30px rgba(166, 77, 106, 0.24));
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
     .envelope-label {
@@ -270,11 +233,6 @@
 
     <button id="open-envelope-btn" class="envelope-trigger" type="button" aria-label="Open christening invitation">
       <div class="envelope-stage">
-        <div class="envelope-card-preview" aria-hidden="true">
-          <span class="preview-kicker">Christening Celebration</span>
-          <span class="preview-name">Kierra Venice</span>
-        </div>
-        <div class="envelope-flap" aria-hidden="true"></div>
         <img
           src="images/envelope.webp"
           alt="Pastel pink christening invitation envelope with a ribbon bow and cute teddy bear"
@@ -295,13 +253,85 @@
     </button>
   </div>
 
-  <!-- Floating Quick-RSVP Button (replaces Music button; appears after opening envelope) -->
-  <a id="rsvp-fab" href="#rsvp-section" class="rsvp-fab is-hidden" aria-label="Jump to RSVP form">
+  <!-- Floating Sparkling Quick-RSVP Button (opens floating RSVP form modal) -->
+  <button id="rsvp-fab" type="button" class="rsvp-fab btn-sparkle is-hidden" aria-haspopup="dialog" aria-controls="rsvp-modal" aria-label="Open RSVP form">
+    <svg class="fab-sparkle fab-sparkle--1" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFF8F5"/>
+    </svg>
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
       <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
     </svg>
     <span>RSVP</span>
-  </a>
+    <svg class="fab-sparkle fab-sparkle--2" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+      <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFE7A3"/>
+    </svg>
+  </button>
+
+  <!-- Floating RSVP Form Modal -->
+  <div id="rsvp-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
+    <div class="rsvp-modal-backdrop" data-close-rsvp></div>
+    <div class="rsvp-modal-dialog">
+      <button id="rsvp-modal-close" class="rsvp-modal-close" type="button" aria-label="Close RSVP form">&times;</button>
+
+      <form id="rsvp-form" class="rsvp-card" novalidate>
+        <h2 id="rsvp-modal-title" class="rsvp-card-title">RSVP</h2>
+        <p class="rsvp-modal-sub">Confirm your attendance for Kierra Venice&rsquo;s christening</p>
+
+        <div class="form-field">
+          <label for="guest-name" class="form-label">Your name</label>
+          <input
+            id="guest-name"
+            name="name"
+            type="text"
+            class="form-input"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <fieldset class="form-field form-fieldset">
+          <legend class="form-label">Are you coming?</legend>
+          <div class="choice-group">
+            <label class="choice-option">
+              <input type="radio" name="attendance" value="Absolutely, wouldn't miss it!" required>
+              <span class="choice-box">
+                <span class="choice-check" aria-hidden="true"></span>
+                <span>Absolutely, wouldn&rsquo;t miss it!</span>
+              </span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="attendance" value="Can't make it this time.">
+              <span class="choice-box">
+                <span class="choice-check" aria-hidden="true"></span>
+                <span>Can&rsquo;t make it this time.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="guest-count" class="form-label">Number of guests <span class="form-optional">(optional)</span></label>
+          <input
+            id="guest-count"
+            name="guests"
+            type="number"
+            min="1"
+            max="10"
+            value="1"
+            class="form-input"
+          >
+        </div>
+
+        <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></p>
+
+        <button id="rsvp-submit-btn" type="submit" class="btn btn-rsvp btn-sheen">
+          RSVP now
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- ===================================================================
        MAIN INVITATION CONTENT (Edge-to-Edge on Mobile)
@@ -630,7 +660,7 @@
       </div>
 
       <!-- ===============================================================
-           SECTION 5: INTERACTIVE RSVP FORM
+           SECTION 5: RSVP
            Configure endpoint in script.js -> EVENT_CONFIG.rsvpEndpoint
            =============================================================== -->
       <section id="rsvp-section" class="section rsvp-section reveal" aria-labelledby="heading-rsvp">
@@ -639,62 +669,15 @@
         <h2 id="heading-rsvp" class="section-title">RSVP by [RSVP DATE]</h2>
         <p class="rsvp-note">Please confirm your attendance on or before the date</p>
 
-        <form id="rsvp-form" class="rsvp-card" novalidate>
-          <h3 class="rsvp-card-title">RSVP</h3>
-
-          <div class="form-field">
-            <label for="guest-name" class="form-label">Your name</label>
-            <input
-              id="guest-name"
-              name="name"
-              type="text"
-              class="form-input"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            >
-          </div>
-
-          <fieldset class="form-field form-fieldset">
-            <legend class="form-label">Are you coming?</legend>
-            <div class="choice-group">
-              <label class="choice-option">
-                <input type="radio" name="attendance" value="Absolutely, wouldn't miss it!" required>
-                <span class="choice-box">
-                  <span class="choice-check" aria-hidden="true"></span>
-                  <span>Absolutely, wouldn&rsquo;t miss it!</span>
-                </span>
-              </label>
-
-              <label class="choice-option">
-                <input type="radio" name="attendance" value="Can't make it this time.">
-                <span class="choice-box">
-                  <span class="choice-check" aria-hidden="true"></span>
-                  <span>Can&rsquo;t make it this time.</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="form-field">
-            <label for="guest-count" class="form-label">Number of guests <span class="form-optional">(optional)</span></label>
-            <input
-              id="guest-count"
-              name="guests"
-              type="number"
-              min="1"
-              max="10"
-              value="1"
-              class="form-input"
-            >
-          </div>
-
-          <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></p>
-
-          <button id="rsvp-submit-btn" type="submit" class="btn btn-rsvp btn-sheen">
-            RSVP now
-          </button>
-        </form>
+        <button id="rsvp-section-btn" type="button" class="btn btn-rsvp btn-rsvp--trigger btn-sparkle btn-sheen" aria-haspopup="dialog" aria-controls="rsvp-modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFE7A3"/>
+          </svg>
+          <span>Tap to RSVP Now</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Z" fill="#FFF8F5"/>
+          </svg>
+        </button>
 
         <div class="rsvp-closing-stickers" aria-hidden="true">
           <img src="images/stickers/heart-cross.webp" alt="" width="104" height="134" loading="lazy" class="sticker-inline">

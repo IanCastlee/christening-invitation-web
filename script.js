@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initRevealObserver(prefersReducedMotion);
   initEnvelope(prefersReducedMotion);
+  initRsvpModal();
   initRsvpForm();
-  initFloatingRsvpButton();
 });
 
 /* -------------------------------------------------------------------------
@@ -169,7 +169,7 @@ function initEnvelope(prefersReducedMotion) {
 
     screen.classList.add('is-opening');
     launchConfettiBurst();
-    setTimeout(revealInvitation, 880);
+    setTimeout(revealInvitation, 620);
   });
 }
 
@@ -199,25 +199,49 @@ function launchConfettiBurst() {
 }
 
 /* -------------------------------------------------------------------------
-   5. Floating RSVP Button Auto-Hide When RSVP Section Is Visible
+   5. Floating RSVP Modal Controller
    ------------------------------------------------------------------------- */
-function initFloatingRsvpButton() {
+function initRsvpModal() {
+  const modal = document.getElementById('rsvp-modal');
   const fab = document.getElementById('rsvp-fab');
-  const rsvpSection = document.getElementById('rsvp-section');
-  if (!fab || !rsvpSection || !('IntersectionObserver' in window)) return;
+  const sectionBtn = document.getElementById('rsvp-section-btn');
+  const closeBtn = document.getElementById('rsvp-modal-close');
+  const nameInput = document.getElementById('guest-name');
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!document.body.classList.contains('is-locked')) {
-          fab.classList.toggle('is-hidden', entry.isIntersecting);
-        }
-      });
-    },
-    { threshold: 0.25 }
-  );
+  if (!modal) return;
 
-  observer.observe(rsvpSection);
+  let lastTrigger = null;
+
+  const openModal = (trigger) => {
+    lastTrigger = trigger || null;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    if (fab) fab.classList.add('is-hidden');
+    if (nameInput) setTimeout(() => nameInput.focus(), 60);
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.classList.remove('is-locked');
+    if (fab) fab.classList.remove('is-hidden');
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  };
+
+  if (fab) fab.addEventListener('click', () => openModal(fab));
+  if (sectionBtn) sectionBtn.addEventListener('click', () => openModal(sectionBtn));
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  modal.querySelectorAll('[data-close-rsvp]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
 }
 
 /* -------------------------------------------------------------------------
