@@ -1,5 +1,5 @@
 /* =========================================================================
-   PLACEHOLDER CONFIGURATION — Edit these values for your christening event
+   CONFIGURATION — Edit Godparents & RSVP endpoint here
    ========================================================================= */
 const EVENT_CONFIG = {
   // Event date & time in ISO format (+08:00 Philippine Time)
@@ -19,8 +19,13 @@ const EVENT_CONFIG = {
     ]
   },
 
-  // Set to false if you want to disable the built-in soft lullaby chimes
-  enableMusic: true
+  // PLACEHOLDER: Paste your Google Apps Script Web App URL or Formspree endpoint here
+  // Example Formspree: 'https://formspree.io/f/xxxxxxxx'
+  // Example Google Apps Script: 'https://script.google.com/macros/s/xxxxx/exec'
+  rsvpEndpoint: '',
+
+  // Background music is hidden/optional (set to true if you want silent-start chime on tap)
+  enableMusic: false
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,7 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initGodparents();
   initCountdown();
   initRevealObserver(prefersReducedMotion);
-  initEnvelopeAndMusic(prefersReducedMotion);
+  initEnvelope(prefersReducedMotion);
+  initRsvpForm();
+  initFloatingRsvpButton();
 });
 
 /* -------------------------------------------------------------------------
@@ -95,7 +102,7 @@ function initCountdown() {
 }
 
 /* -------------------------------------------------------------------------
-   3. Subtle Scroll Fade-In (IntersectionObserver)
+   3. Scroll Fade-In (IntersectionObserver)
    ------------------------------------------------------------------------- */
 function initRevealObserver(prefersReducedMotion) {
   const targets = document.querySelectorAll('.reveal');
@@ -115,26 +122,25 @@ function initRevealObserver(prefersReducedMotion) {
         }
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -24px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -20px 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
 }
 
 /* -------------------------------------------------------------------------
-   4. Section 0: Envelope Intro + Soft Lullaby Music (Web Audio API, 0 KB)
+   4. Section 0: Envelope Intro + Confetti Sparkle Burst
    ------------------------------------------------------------------------- */
-function initEnvelopeAndMusic(prefersReducedMotion) {
+function initEnvelope(prefersReducedMotion) {
   const screen = document.getElementById('envelope-screen');
   const openBtn = document.getElementById('open-envelope-btn');
-  const musicBtn = document.getElementById('music-toggle');
+  const rsvpFab = document.getElementById('rsvp-fab');
 
   if (!screen || !openBtn) {
     document.body.classList.remove('is-locked');
     return;
   }
 
-  const musicPlayer = createLullabyPlayer();
   let opened = false;
 
   const revealInvitation = () => {
@@ -142,22 +148,19 @@ function initEnvelopeAndMusic(prefersReducedMotion) {
     screen.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('is-locked');
 
-    if (EVENT_CONFIG.enableMusic && musicBtn) {
-      musicBtn.classList.remove('is-hidden');
-    }
+    if (rsvpFab) rsvpFab.classList.remove('is-hidden');
 
-    // Ensure hero reveals promptly once envelope opens
     const hero = document.querySelector('.hero.reveal');
     if (hero) hero.classList.add('is-visible');
+
+    setTimeout(() => {
+      screen.style.display = 'none';
+    }, 850);
   };
 
   openBtn.addEventListener('click', () => {
     if (opened) return;
     opened = true;
-
-    if (EVENT_CONFIG.enableMusic) {
-      musicPlayer.start();
-    }
 
     if (prefersReducedMotion) {
       revealInvitation();
@@ -165,90 +168,130 @@ function initEnvelopeAndMusic(prefersReducedMotion) {
     }
 
     screen.classList.add('is-opening');
-    setTimeout(revealInvitation, 850);
+    launchConfettiBurst();
+    setTimeout(revealInvitation, 880);
   });
-
-  if (musicBtn) {
-    musicBtn.addEventListener('click', () => {
-      const isPlaying = musicPlayer.toggle();
-      musicBtn.setAttribute('aria-pressed', String(isPlaying));
-      musicBtn.setAttribute(
-        'aria-label',
-        isPlaying ? 'Mute background music' : 'Unmute background music'
-      );
-    });
-  }
 }
 
-/* Lightweight Web Audio music-box lullaby (requires no external MP3 download) */
-function createLullabyPlayer() {
-  let ctx = null;
-  let loopTimer = null;
-  let playing = false;
+function launchConfettiBurst() {
+  const container = document.getElementById('confetti-burst');
+  if (!container) return;
 
-  // Soft music-box notes in Hz (gentle lullaby cadence)
-  const melody = [
-    [523.25, 0.5], [659.25, 0.5], [783.99, 1.0],
-    [523.25, 0.5], [659.25, 0.5], [783.99, 1.0],
-    [880.00, 0.5], [783.99, 0.5], [659.25, 0.5], [587.33, 0.5],
-    [523.25, 1.2], [0, 0.6],
-    [659.25, 0.5], [587.33, 0.5], [523.25, 1.0],
-    [587.33, 0.5], [659.25, 0.5], [523.25, 1.4], [0, 0.8]
-  ];
+  const colors = ['#F8C8DC', '#D98BA3', '#C9A66B', '#FFF8F5', '#FDE8EF'];
+  const count = 24;
 
-  const schedulePass = () => {
-    if (!ctx || !playing) return;
-    let time = ctx.currentTime + 0.05;
-    let totalDuration = 0;
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('span');
+    piece.className = i % 2 === 0 ? 'confetti-piece is-circle' : 'confetti-piece';
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+    const dist = 90 + Math.random() * 140;
+    piece.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+    piece.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 40)}px`);
+    piece.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDelay = `${(Math.random() * 0.14).toFixed(2)}s`;
+    container.appendChild(piece);
+  }
 
-    melody.forEach(([freq, beats]) => {
-      const dur = beats * 0.65;
-      if (freq > 0) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, time);
+  setTimeout(() => {
+    container.innerHTML = '';
+  }, 1500);
+}
 
-        gain.gain.setValueAtTime(0.0001, time);
-        gain.gain.exponentialRampToValueAtTime(0.045, time + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.95);
+/* -------------------------------------------------------------------------
+   5. Floating RSVP Button Auto-Hide When RSVP Section Is Visible
+   ------------------------------------------------------------------------- */
+function initFloatingRsvpButton() {
+  const fab = document.getElementById('rsvp-fab');
+  const rsvpSection = document.getElementById('rsvp-section');
+  if (!fab || !rsvpSection || !('IntersectionObserver' in window)) return;
 
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(time);
-        osc.stop(time + dur);
-      }
-      time += dur;
-      totalDuration += dur;
-    });
-
-    loopTimer = setTimeout(schedulePass, totalDuration * 1000);
-  };
-
-  return {
-    start() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx || playing) return;
-      ctx = ctx || new AudioCtx();
-      if (ctx.state === 'suspended') ctx.resume();
-      playing = true;
-      schedulePass();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!document.body.classList.contains('is-locked')) {
+          fab.classList.toggle('is-hidden', entry.isIntersecting);
+        }
+      });
     },
-    toggle() {
-      if (!ctx) {
-        this.start();
-        return playing;
-      }
-      if (playing) {
-        playing = false;
-        clearTimeout(loopTimer);
-        ctx.suspend();
-      } else {
-        ctx.resume();
-        playing = true;
-        schedulePass();
-      }
-      return playing;
-    }
+    { threshold: 0.25 }
+  );
+
+  observer.observe(rsvpSection);
+}
+
+/* -------------------------------------------------------------------------
+   6. Interactive RSVP Form Handler
+   ------------------------------------------------------------------------- */
+function initRsvpForm() {
+  const form = document.getElementById('rsvp-form');
+  const feedback = document.getElementById('rsvp-feedback');
+  const submitBtn = document.getElementById('rsvp-submit-btn');
+  if (!form || !feedback || !submitBtn) return;
+
+  const showMessage = (text, isError) => {
+    feedback.textContent = text;
+    feedback.hidden = false;
+    feedback.className = `rsvp-feedback ${isError ? 'is-error' : 'is-success'}`;
   };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('guest-name');
+    const countInput = document.getElementById('guest-count');
+    const selected = form.querySelector('input[name="attendance"]:checked');
+
+    const guestName = nameInput ? nameInput.value.trim() : '';
+    const attendance = selected ? selected.value : '';
+    const guestCount = countInput ? Number(countInput.value || 1) : 1;
+
+    if (!guestName) {
+      showMessage('Please enter your name.', true);
+      if (nameInput) nameInput.focus();
+      return;
+    }
+
+    if (!attendance) {
+      showMessage('Please choose whether you can attend.', true);
+      return;
+    }
+
+    const endpoint = EVENT_CONFIG.rsvpEndpoint.trim();
+
+    if (!endpoint) {
+      showMessage(
+        `Thank you, ${guestName}! Your response ("${attendance}") is ready — connect an RSVP endpoint in script.js to save responses online.`,
+        false
+      );
+      form.reset();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: guestName,
+          attendance,
+          guests: guestCount,
+          submittedAt: new Date().toISOString()
+        })
+      });
+
+      if (!response.ok) throw new Error('Submission failed');
+
+      showMessage(`Thank you, ${guestName}! Your RSVP has been recorded.`, false);
+      form.reset();
+    } catch {
+      showMessage('Could not send right now. Please try again in a moment.', true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'RSVP now';
+    }
+  });
 }

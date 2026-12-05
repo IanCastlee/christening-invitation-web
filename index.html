@@ -5,20 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F8C8DC">
 
-  <!-- =====================================================================
-       PLACEHOLDER: Update page title, description, and Open Graph tags
-       for Messenger / Facebook link previews.
-       ===================================================================== -->
   <title>Christening Invitation — Kierra Venice</title>
   <meta name="description" content="Please join us as we celebrate the christening of our beloved daughter, Kierra Venice, on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon.">
 
   <!-- Open Graph / Facebook / Messenger Preview -->
   <meta property="og:type" content="website">
-  <!-- PLACEHOLDER: Replace with your live hosted URL (e.g., https://yourdomain.com/) -->
+  <!-- PLACEHOLDER: Replace with your live hosted URL (e.g., https://iancastlee.github.io/christening-invitation-web/) -->
   <meta property="og:url" content="[SITE URL]">
   <meta property="og:title" content="You Are Invited! Christening of Kierra Venice">
   <meta property="og:description" content="Join us on December 25, 2026 at 9:00 AM at Our Lady of the Most Holy Rosary Parish Church, Casiguran Central, Sorsogon, followed by reception at Hije’s Residence.">
-  <!-- PLACEHOLDER: Use full absolute URL (e.g., https://yourdomain.com/images/og-preview.webp) when hosted -->
+  <!-- PLACEHOLDER: Use full absolute URL when hosted -->
   <meta property="og:image" content="images/og-preview.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,7 +38,7 @@
       --text: #4A3F44;
       --text-soft: #6E5E65;
       --white: #FFFFFF;
-      --shadow-soft: 0 12px 32px rgba(166, 77, 106, 0.12);
+      --shadow-soft: 0 14px 36px rgba(166, 77, 106, 0.14);
       --radius-lg: 28px;
       --radius-md: 20px;
       --font-script: 'Great Vibes', cursive;
@@ -87,18 +83,24 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at 20% 20%, #FFF8F5 0%, #FDE8EF 45%, #F8C8DC 100%);
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 248, 245, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(248, 200, 220, 0.85) 0%, transparent 52%),
+        linear-gradient(155deg, #FFF8F5 0%, #FDE8EF 48%, #F8C8DC 100%);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
     }
 
     .envelope-screen.is-hidden {
       opacity: 0;
+      transform: scale(1.04);
       visibility: hidden;
       pointer-events: none;
     }
 
     .envelope-trigger {
+      position: relative;
+      z-index: 2;
       appearance: none;
       border: 0;
       background: transparent;
@@ -107,7 +109,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       max-width: 380px;
       width: 100%;
       color: inherit;
@@ -116,8 +118,9 @@
 
     .envelope-stage {
       position: relative;
-      width: min(340px, 88vw);
-      perspective: 1000px;
+      width: min(340px, 86vw);
+      perspective: 1100px;
+      animation: envelopeFloat 4s ease-in-out infinite;
     }
 
     .envelope-card-preview {
@@ -125,11 +128,11 @@
       left: 8%;
       right: 8%;
       bottom: 22%;
-      height: 58%;
-      background: var(--cream);
+      height: 60%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F5 100%);
       border: 2px solid var(--gold);
       border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(74, 63, 68, 0.12);
+      box-shadow: 0 12px 26px rgba(166, 77, 106, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -137,8 +140,8 @@
       padding: 12px;
       z-index: 1;
       opacity: 0;
-      transform: translateY(20px);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
     .envelope-flap {
@@ -150,7 +153,7 @@
       background: linear-gradient(180deg, #F8C8DC 0%, #F4B3CD 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
       z-index: 3;
       opacity: 0;
       pointer-events: none;
@@ -160,20 +163,20 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      filter: drop-shadow(0 18px 28px rgba(166, 77, 106, 0.22));
-      transition: transform 0.5s ease;
+      filter: drop-shadow(0 20px 30px rgba(166, 77, 106, 0.24));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-label {
       display: inline-block;
-      margin-top: -12px;
-      padding: 8px 24px;
+      margin-top: -10px;
+      padding: 8px 26px;
       border-radius: 999px;
-      background: rgba(255, 248, 245, 0.94);
+      background: rgba(255, 248, 245, 0.96);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 6px 18px rgba(166, 77, 106, 0.15);
+      box-shadow: 0 8px 22px rgba(166, 77, 106, 0.16);
       font-family: var(--font-script);
-      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-size: clamp(2rem, 6.5vw, 2.6rem);
       line-height: 1.2;
       color: var(--rose-dark);
     }
@@ -182,57 +185,59 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
       background: var(--white);
       color: var(--text);
       font-size: 0.92rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      box-shadow: 0 6px 16px rgba(166, 77, 106, 0.14);
+      box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16);
       animation: pulseHint 2s ease-in-out infinite;
     }
 
-    @keyframes pulseHint {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.06); opacity: 1; }
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
-    /* Main Hero Above-the-fold Critical Layout */
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(166, 77, 106, 0.16); }
+      50% { transform: scale(1.06); box-shadow: 0 12px 26px rgba(166, 77, 106, 0.28); }
+    }
+
+    /* Full-width Edge-to-Edge Mobile Layout (Zero Outer Margins) */
     .invitation-page {
       position: relative;
       min-height: 100dvh;
-      padding: 20px 14px 48px;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(248, 200, 220, 0.45) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(253, 232, 239, 0.9) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(248, 200, 220, 0.35) 0%, transparent 50%),
-        var(--cream);
+      padding: 0;
+      background: var(--cream);
     }
 
     .invitation-shell {
       position: relative;
-      max-width: 880px;
+      width: 100%;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid rgba(201, 166, 107, 0.45);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      padding: 68px 20px 72px;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(253, 232, 239, 0.92) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(248, 200, 220, 0.35) 0%, transparent 44%),
+        radial-gradient(circle at 50% 60%, rgba(253, 232, 239, 0.55) 0%, transparent 55%),
+        var(--cream);
+      padding: 64px 16px 96px;
       overflow: hidden;
     }
 
     .hero {
       text-align: center;
-      padding: 16px 8px 28px;
+      padding: 8px 4px 24px;
     }
 
     .hero-name {
-      margin: 8px 0 18px;
+      margin: 6px 0 16px;
       font-family: var(--font-script);
-      font-size: clamp(2.85rem, 11vw, 4.75rem);
+      font-size: clamp(3rem, 12.5vw, 4.9rem);
       font-weight: 400;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--rose-dark);
     }
   </style>
@@ -245,13 +250,12 @@
        SECTION 0: ENVELOPE INTRO (First Screen)
        =================================================================== -->
   <div id="envelope-screen" class="envelope-screen" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
-    <!-- Decorative dreamy clouds, stars, and hearts (inline SVG) -->
     <div class="sky-decor" aria-hidden="true">
       <svg class="decor-cloud decor-cloud--tl" viewBox="0 0 160 72" width="160" height="72">
-        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.8"/>
+        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.82"/>
       </svg>
       <svg class="decor-cloud decor-cloud--br" viewBox="0 0 160 72" width="160" height="72">
-        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.72"/>
+        <path d="M28 58h102a20 20 0 0 0 4-39.6A28 28 0 0 0 80 10a26 26 0 0 0-48 14A18 18 0 0 0 28 58Z" fill="#FFF8F5" opacity="0.75"/>
       </svg>
       <svg class="decor-star decor-star--1" viewBox="0 0 24 24" width="22" height="22">
         <path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/>
@@ -261,6 +265,8 @@
       </svg>
       <img src="images/stickers/hot-air-balloon.webp" alt="" width="176" height="239" loading="lazy" class="decor-balloon">
     </div>
+
+    <div id="confetti-burst" class="confetti-burst" aria-hidden="true"></div>
 
     <button id="open-envelope-btn" class="envelope-trigger" type="button" aria-label="Open christening invitation">
       <div class="envelope-stage">
@@ -289,19 +295,16 @@
     </button>
   </div>
 
-  <!-- Optional soft music toggle button (appears after opening envelope) -->
-  <button id="music-toggle" class="music-toggle is-hidden" type="button" aria-pressed="true" aria-label="Mute background music" title="Toggle background music">
-    <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+  <!-- Floating Quick-RSVP Button (replaces Music button; appears after opening envelope) -->
+  <a id="rsvp-fab" href="#rsvp-section" class="rsvp-fab is-hidden" aria-label="Jump to RSVP form">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
     </svg>
-    <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/>
-    </svg>
-    <span class="music-label">Music</span>
-  </button>
+    <span>RSVP</span>
+  </a>
 
   <!-- ===================================================================
-       MAIN INVITATION CONTENT
+       MAIN INVITATION CONTENT (Edge-to-Edge on Mobile)
        =================================================================== -->
   <main id="invitation-main" class="invitation-page">
     <div class="invitation-shell">
@@ -309,6 +312,15 @@
       <!-- Corner Teddy & Ribbon Illustrations (Top) -->
       <img src="images/corner-tl.webp" alt="" width="320" height="490" class="corner-art corner-art--tl" aria-hidden="true">
       <img src="images/corner-tr.webp" alt="" width="320" height="481" class="corner-art corner-art--tr" aria-hidden="true">
+
+      <!-- Floating Dreamy Background Sparkles -->
+      <div class="ambient-sparkles" aria-hidden="true">
+        <span class="sparkle-dot s1"></span>
+        <span class="sparkle-dot s2"></span>
+        <span class="sparkle-dot s3"></span>
+        <span class="sparkle-dot s4"></span>
+        <span class="sparkle-dot s5"></span>
+      </div>
 
       <!-- ===============================================================
            SECTION 1: HERO
@@ -322,10 +334,11 @@
           Please join us as we celebrate the christening of our beloved daughter
         </p>
 
-        <h1 class="hero-name">Kierra Venice</h1>
+        <h1 class="hero-name hero-name--shimmer">Kierra Venice</h1>
 
         <div class="hero-photo-wrap">
-          <img src="images/stickers/dove.webp" alt="" width="119" height="124" loading="lazy" class="hero-sticker hero-sticker--left" aria-hidden="true">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <img src="images/stickers/hot-air-balloon.webp" alt="" width="176" height="239" loading="lazy" class="hero-sticker hero-sticker--left" aria-hidden="true">
           <div class="hero-arch-frame">
             <img
               src="images/child-photo.webp"
@@ -344,7 +357,7 @@
           <p class="hero-church">Our Lady of the Most Holy Rosary Parish Church<br><span class="hero-location-sub">Casiguran Central, Sorsogon</span></p>
         </div>
 
-        <!-- Live Countdown Timer (configured in script.js -> EVENT_CONFIG.eventDateISO) -->
+        <!-- Live Countdown Timer -->
         <div class="countdown-box" aria-live="polite">
           <p class="countdown-caption">Counting down to her blessed day</p>
           <div id="countdown-grid" class="countdown-grid">
@@ -360,7 +373,7 @@
               <span id="cd-minutes" class="countdown-num">00</span>
               <span class="countdown-unit">Mins</span>
             </div>
-            <div class="countdown-item">
+            <div class="countdown-item countdown-item--pulse">
               <span id="cd-seconds" class="countdown-num">00</span>
               <span class="countdown-unit">Secs</span>
             </div>
@@ -385,7 +398,7 @@
         <h2 id="heading-location" class="section-title">Location Guide</h2>
         <p class="section-subtitle">Where we will gather in prayer and joy</p>
 
-        <div class="location-grid">
+        <div class="location-grid reveal-stagger">
           <!-- Ceremony Card -->
           <article class="info-card">
             <span class="card-badge">Ceremony</span>
@@ -401,12 +414,12 @@
             <p class="location-time">AT 9:00 AM | FRIDAY</p>
             <h3 class="location-name">Our Lady of the Most Holy Rosary Parish Church</h3>
             <p class="location-address">Casiguran Central, Sorsogon</p>
-            <!-- PLACEHOLDER: You may replace this Google Maps search URL with an exact pin link -->
+            <!-- PLACEHOLDER: Optional — replace with exact pinned Google Maps URL -->
             <a
               href="https://www.google.com/maps/search/?api=1&query=Our+Lady+of+the+Most+Holy+Rosary+Parish+Church+Casiguran+Sorsogon"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-primary btn-sheen"
             >
               View on Google Maps
             </a>
@@ -427,12 +440,12 @@
             <p class="location-time">FOLLOWING THE CEREMONY</p>
             <h3 class="location-name">Hije&rsquo;s Residence</h3>
             <p class="location-address">Ponong, Casiguran, Sorsogon (Behind the Church)</p>
-            <!-- PLACEHOLDER: You may replace this Google Maps search URL with an exact pin link -->
+            <!-- PLACEHOLDER: Optional — replace with exact pinned Google Maps URL -->
             <a
               href="https://www.google.com/maps/search/?api=1&query=Ponong+Casiguran+Sorsogon"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-primary btn-sheen"
             >
               View on Google Maps
             </a>
@@ -455,7 +468,7 @@
         <h2 id="heading-godparents" class="section-title">Godparents</h2>
         <p class="section-subtitle">Guiding lights for our little princess</p>
 
-        <div class="godparents-grid">
+        <div class="godparents-grid reveal-stagger">
           <div class="godparent-card">
             <h3 class="godparent-role">Ninang</h3>
             <!-- Populated from EVENT_CONFIG.godparents.ninang in script.js -->
@@ -492,9 +505,8 @@
         <h2 id="heading-dresscode" class="section-title">Dress Code</h2>
         <p class="dresscode-theme">White, Pink &amp; Neutral Tones</p>
 
-        <div class="dresscode-grid">
+        <div class="dresscode-grid reveal-stagger">
           <article class="dresscode-card">
-            <!-- PLACEHOLDER: Replace images/dresscode-guests.webp if you have an outfit photo -->
             <img
               src="images/dresscode-guests.webp"
               alt="Neutral color smart casual attire guide for guests"
@@ -514,7 +526,6 @@
           </article>
 
           <article class="dresscode-card dresscode-card--godparents">
-            <!-- PLACEHOLDER: Replace images/dresscode-godparents.webp if you have an outfit photo -->
             <img
               src="images/dresscode-godparents.webp"
               alt="White or pink casual attire guide for godparents"
@@ -547,7 +558,7 @@
         <h2 id="heading-protocol" class="section-title">Health Protocol</h2>
         <p class="section-subtitle">With love, please help us keep baby Kierra Venice safe and healthy</p>
 
-        <ul class="protocol-grid">
+        <ul class="protocol-grid reveal-stagger">
           <li class="protocol-card">
             <span class="protocol-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -602,7 +613,7 @@
           Your prayers and presence are more than enough, yet if you wish to give a token of love:
         </p>
 
-        <ul class="gift-grid">
+        <ul class="gift-grid reveal-stagger">
           <li class="gift-pill">Monetary gift</li>
           <li class="gift-pill">EQ Diapers (Small &ndash; Medium)</li>
           <li class="gift-pill">Baby clothes (6&ndash;12 months)</li>
@@ -614,28 +625,76 @@
 
       <div class="section-divider" aria-hidden="true">
         <span></span>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6L12 2Z" fill="#C9A66B"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D98BA3"/></svg>
         <span></span>
       </div>
 
       <!-- ===============================================================
-           SECTION 5: RSVP
+           SECTION 5: INTERACTIVE RSVP FORM
+           Configure endpoint in script.js -> EVENT_CONFIG.rsvpEndpoint
            =============================================================== -->
-      <section class="section rsvp-section reveal" aria-labelledby="heading-rsvp">
+      <section id="rsvp-section" class="section rsvp-section reveal" aria-labelledby="heading-rsvp">
         <img src="images/stickers/roses-mid.webp" alt="" width="167" height="121" loading="lazy" class="section-sticker" aria-hidden="true">
-        <!-- PLACEHOLDER: Replace [RSVP DATE] -->
+        <!-- PLACEHOLDER: Update RSVP deadline date -->
         <h2 id="heading-rsvp" class="section-title">RSVP by [RSVP DATE]</h2>
         <p class="rsvp-note">Please confirm your attendance on or before the date</p>
 
-        <!-- PLACEHOLDER: Replace [GOOGLE FORM LINK] with your Google Form, WhatsApp, or Messenger link -->
-        <a
-          href="[GOOGLE FORM LINK]"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-rsvp"
-        >
-          Confirm Attendance
-        </a>
+        <form id="rsvp-form" class="rsvp-card" novalidate>
+          <h3 class="rsvp-card-title">RSVP</h3>
+
+          <div class="form-field">
+            <label for="guest-name" class="form-label">Your name</label>
+            <input
+              id="guest-name"
+              name="name"
+              type="text"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <fieldset class="form-field form-fieldset">
+            <legend class="form-label">Are you coming?</legend>
+            <div class="choice-group">
+              <label class="choice-option">
+                <input type="radio" name="attendance" value="Absolutely, wouldn't miss it!" required>
+                <span class="choice-box">
+                  <span class="choice-check" aria-hidden="true"></span>
+                  <span>Absolutely, wouldn&rsquo;t miss it!</span>
+                </span>
+              </label>
+
+              <label class="choice-option">
+                <input type="radio" name="attendance" value="Can't make it this time.">
+                <span class="choice-box">
+                  <span class="choice-check" aria-hidden="true"></span>
+                  <span>Can&rsquo;t make it this time.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="guest-count" class="form-label">Number of guests <span class="form-optional">(optional)</span></label>
+            <input
+              id="guest-count"
+              name="guests"
+              type="number"
+              min="1"
+              max="10"
+              value="1"
+              class="form-input"
+            >
+          </div>
+
+          <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></p>
+
+          <button id="rsvp-submit-btn" type="submit" class="btn btn-rsvp btn-sheen">
+            RSVP now
+          </button>
+        </form>
 
         <div class="rsvp-closing-stickers" aria-hidden="true">
           <img src="images/stickers/heart-cross.webp" alt="" width="104" height="134" loading="lazy" class="sticker-inline">
